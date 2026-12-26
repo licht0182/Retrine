@@ -1989,6 +1989,10 @@
 "settings.home.ambient.speed" = "Motion speed";
 "settings.home.ambient.subtitle" = "Let the current cover’s colors drift across Home and Your Library";
 "settings.home.ambient.title" = "Flowing background";
+"settings.home.card_style.auto" = "Follow app layout";
+"settings.home.card_style.sleeve" = "Sleeve";
+"settings.home.card_style.stacked" = "Stacked";
+"settings.home.card_style.title" = "Card style";
 "settings.home.cards_from.title" = "Cards from";
 "settings.home.dj.title" = "DJ";
 "settings.home.filter" = "Filter Home";
@@ -3246,6 +3250,25 @@
 
 "settings.pages.cover_beside" = "Cover beside the title";
 "settings.pages.cover_beside.subtitle" = "Albums and playlists in wide iPad windows. Applies immediately.";
+
+"settings.particles.aurora" = "Aurora";
+"settings.particles.color" = "Particle color";
+"settings.particles.custom" = "Use custom color";
+"settings.particles.density" = "Density";
+"settings.particles.fire" = "Fire";
+"settings.particles.galaxy" = "Galaxy";
+"settings.particles.magic" = "Magic";
+"settings.particles.nature" = "Nature";
+"settings.particles.note" = "Particles appear on browsing pages and pause with Reduce Motion, Low Power Mode or Optimized Mode.";
+"settings.particles.opacity" = "Opacity";
+"settings.particles.preset" = "Preset";
+"settings.particles.rain" = "Rain";
+"settings.particles.reset" = "Restore preset color";
+"settings.particles.sakura" = "Sakura";
+"settings.particles.size" = "Size";
+"settings.particles.snow" = "Snow";
+"settings.particles.speed" = "Speed";
+"settings.particles.title" = "Background particles";
 
 "settings.pixie.action.cancel_download" = "Cancel download";
 "settings.pixie.action.download_current_album" = "Download current track's album";

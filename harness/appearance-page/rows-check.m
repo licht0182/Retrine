@@ -42,6 +42,11 @@ SGModSection *SGAppFontSection(UIView<SGFontPreview> *preview) {
     return SGSection(nil, @[font]);
 }
 SGModRow *SGAppBackgroundRow(void) { return [SGModRow new]; }
+SGModRow *SGParticleSettingsRow(void) {
+    SGModRow *row = [SGModRow new];
+    row.title = @"Background particles";
+    return row;
+}
 NSBundle *SGResourceBundle(void) { return NSBundle.mainBundle; }
 SGModRow *SGBlockSwitchRow(NSString *title, NSString *subtitle, BOOL (^get)(void), void (^set)(BOOL)) {
     SGModRow *row = [SGModRow new];
@@ -375,6 +380,7 @@ int main(void) {
             expect(redesignRunning ? visual.needsRestart && [visual.value() isEqual:@"Normal"] &&
                    [visual.searchKeywords containsString:@"Route 66"] : !visual, @"visual modes require the redesigned look");
             SGModRow *wash = named(rows, @"Tint backgrounds");
+            expect(named(rows, @"Background particles") != nil, @"particle settings in either look");
             expect(wash.appliesAtOnce && !wash.readSwitch(), @"tint is off for a new color");
             wash.storeSwitch(YES);
             wash.changed(YES);

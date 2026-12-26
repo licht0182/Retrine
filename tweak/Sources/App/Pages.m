@@ -177,7 +177,7 @@ UIViewController *SGAppearancePage(void) {
     SGWithSymbol(SGSearchIdentified(wash, @"appearance.tint"), @"paintbrush.pointed");
     NSMutableArray *background = [NSMutableArray array];
     if (redesign) [background addObject:visualModeRow()];
-    [background addObjectsFromArray:@[SGAppBackgroundRow(), SGAppliesAtOnce(wash)]];
+    [background addObjectsFromArray:@[SGAppBackgroundRow(), SGParticleSettingsRow(), SGAppliesAtOnce(wash)]];
     [sections insertObject:SGSection(nil, background) atIndex:0];
     NSString *menus = SGL(@"menu.section", @"Menus");
     SGModRow *album = SGOptionRow(SGL(@"menu.song_album.title", @"Album in song menus"),

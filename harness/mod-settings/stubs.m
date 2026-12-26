@@ -150,6 +150,7 @@ ROW(SGRLyricsKeepAwakeRow) ROW(SGRLyricsFullRateRow) ROW(SGSavedTranslationsRow)
 ROW(SGRLyricsHideRow) ROW(SGRLyricsKeepMicRow) ROW(SGRLyricsBehindMicRow)
 ROW(SGTranslateTitlesRow) ROW(SGPlanLabelRow)
 ROW(SGAppBackgroundRow)
+ROW(SGParticleSettingsRow)
 // Shared/LyricsTranslation/AIServices.m: API keys adds the shared timeout at its top level.
 SGModRow *SGLyricsAIThinkingRow(SGLyricsAI service) { return [SGModRow new]; }
 SGModRow *SGLyricsAITimeoutRow(void) { return [SGModRow new]; }

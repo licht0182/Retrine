@@ -5562,3 +5562,27 @@
 "settings.dj.retrine.your_mixes" = "Các bản mix của bạn";
 
 "settings.dj.retrine.your_name" = "Tên của bạn";
+
+"settings.home.card_style.auto" = "Theo bố cục ứng dụng";
+"settings.home.card_style.sleeve" = "Bìa đĩa than";
+"settings.home.card_style.stacked" = "Xếp lớp";
+"settings.home.card_style.title" = "Kiểu thẻ";
+
+"settings.particles.aurora" = "Cực quang";
+"settings.particles.color" = "Màu hạt";
+"settings.particles.custom" = "Dùng màu tùy chỉnh";
+"settings.particles.density" = "Mật độ";
+"settings.particles.fire" = "Lửa";
+"settings.particles.galaxy" = "Thiên hà";
+"settings.particles.magic" = "Phép thuật";
+"settings.particles.nature" = "Thiên nhiên";
+"settings.particles.note" = "Các hạt hiển thị trên các trang duyệt và tạm dừng khi bật Giảm chuyển động, Chế độ nguồn điện thấp hoặc Chế độ tối ưu.";
+"settings.particles.opacity" = "Độ mờ";
+"settings.particles.preset" = "Mẫu có sẵn";
+"settings.particles.rain" = "Mưa";
+"settings.particles.reset" = "Khôi phục màu mẫu";
+"settings.particles.sakura" = "Hoa anh đào";
+"settings.particles.size" = "Kích thước";
+"settings.particles.snow" = "Tuyết";
+"settings.particles.speed" = "Tốc độ";
+"settings.particles.title" = "Hạt nền";

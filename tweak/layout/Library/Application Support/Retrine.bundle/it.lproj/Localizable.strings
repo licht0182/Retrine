@@ -5732,3 +5732,27 @@
 "updater.store_error" = "I profili App Store non possono essere installati direttamente.";
 
 "updater.widgets" = "Questo profilo installa Retrine senza widget.";
+
+"settings.home.card_style.auto" = "Segui il layout dell'app";
+"settings.home.card_style.sleeve" = "Custodia vinile";
+"settings.home.card_style.stacked" = "A strati";
+"settings.home.card_style.title" = "Stile scheda";
+
+"settings.particles.aurora" = "Aurora boreale";
+"settings.particles.color" = "Colore particelle";
+"settings.particles.custom" = "Usa colore personalizzato";
+"settings.particles.density" = "Densità";
+"settings.particles.fire" = "Fuoco";
+"settings.particles.galaxy" = "Galassia";
+"settings.particles.magic" = "Magia";
+"settings.particles.nature" = "Natura";
+"settings.particles.note" = "Le particelle appaiono nelle pagine di navigazione e si mettono in pausa con Riduci movimento, Risparmio energetico o Modalità ottimizzata.";
+"settings.particles.opacity" = "Opacità";
+"settings.particles.preset" = "Preimpostazione";
+"settings.particles.rain" = "Pioggia";
+"settings.particles.reset" = "Ripristina colore preimpostato";
+"settings.particles.sakura" = "Sakura";
+"settings.particles.size" = "Dimensione";
+"settings.particles.snow" = "Neve";
+"settings.particles.speed" = "Velocità";
+"settings.particles.title" = "Particelle di sfondo";

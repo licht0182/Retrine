@@ -5611,3 +5611,27 @@ Copyright (c) GD Studio (у README рік не вказано)
 "settings.dj.retrine.your_mixes" = "Ваші мікси";
 
 "settings.dj.retrine.your_name" = "Ваше ім'я";
+
+"settings.home.card_style.auto" = "Як у макеті додатку";
+"settings.home.card_style.sleeve" = "Конверт платівки";
+"settings.home.card_style.stacked" = "Стопка";
+"settings.home.card_style.title" = "Стиль карток";
+
+"settings.particles.aurora" = "Північне сяйво";
+"settings.particles.color" = "Колір частинок";
+"settings.particles.custom" = "Власний колір";
+"settings.particles.density" = "Щільність";
+"settings.particles.fire" = "Вогонь";
+"settings.particles.galaxy" = "Галактика";
+"settings.particles.magic" = "Магія";
+"settings.particles.nature" = "Природа";
+"settings.particles.note" = "Частинки з'являються на сторінках перегляду та призупиняються при «Зменшенні руху», режимі низького енергоспоживання або Оптимізованому режимі.";
+"settings.particles.opacity" = "Непрозорість";
+"settings.particles.preset" = "Набір";
+"settings.particles.rain" = "Дощ";
+"settings.particles.reset" = "Відновити колір набору";
+"settings.particles.sakura" = "Сакура";
+"settings.particles.size" = "Розмір";
+"settings.particles.snow" = "Сніг";
+"settings.particles.speed" = "Швидкість";
+"settings.particles.title" = "Частинки на тлі";

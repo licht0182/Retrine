@@ -5475,3 +5475,27 @@ Przeniesione z niego na stronę Premium, reklamy i prywatność: Ukryj reklamy (
 "settings.dj.retrine.your_mixes" = "Twoje miksy";
 
 "settings.dj.retrine.your_name" = "Twoje imię";
+
+"settings.home.card_style.auto" = "Zgodnie z układem aplikacji";
+"settings.home.card_style.sleeve" = "Okładka winyla";
+"settings.home.card_style.stacked" = "Warstwowa";
+"settings.home.card_style.title" = "Styl kart";
+
+"settings.particles.aurora" = "Zorza polarna";
+"settings.particles.color" = "Kolor cząsteczek";
+"settings.particles.custom" = "Użyj własnego koloru";
+"settings.particles.density" = "Gęstość";
+"settings.particles.fire" = "Ogień";
+"settings.particles.galaxy" = "Galaktyka";
+"settings.particles.magic" = "Magia";
+"settings.particles.nature" = "Natura";
+"settings.particles.note" = "Cząsteczki pojawiają się na stronach przeglądania i zatrzymują przy Redukcji ruchu, trybie niskiego zużycia energii lub Trybie zoptymalizowanym.";
+"settings.particles.opacity" = "Krycie";
+"settings.particles.preset" = "Preset";
+"settings.particles.rain" = "Deszcz";
+"settings.particles.reset" = "Przywróć kolor presetu";
+"settings.particles.sakura" = "Sakura";
+"settings.particles.size" = "Rozmiar";
+"settings.particles.snow" = "Śnieg";
+"settings.particles.speed" = "Prędkość";
+"settings.particles.title" = "Cząsteczki w tle";

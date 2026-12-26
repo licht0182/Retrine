@@ -18,12 +18,7 @@ static NSArray<NSString *> *choices(void) {
              SGL(@"settings.appbackground.artwork", @"Now Playing Artwork")];
 }
 
-@interface SGBackgroundPage : SGModPage <PHPickerViewControllerDelegate>
-@property (nonatomic, strong) SGAppBackgroundView *preview;
-@property (nonatomic) NSUInteger ticket;
-@end
-
-@implementation SGBackgroundPage
+@implementation SGBackgroundPreviewPage
 - (void)viewDidLoad {
     [super viewDidLoad];
     SGBackgroundLoadPhoto();
@@ -55,6 +50,13 @@ static NSArray<NSString *> *choices(void) {
     }
 }
 
+@end
+
+@interface SGBackgroundPage : SGBackgroundPreviewPage <PHPickerViewControllerDelegate>
+@property (nonatomic) NSUInteger ticket;
+@end
+
+@implementation SGBackgroundPage
 - (void)failed {
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:
         SGL(@"settings.appbackground.failed", @"Couldn’t update the background photo")

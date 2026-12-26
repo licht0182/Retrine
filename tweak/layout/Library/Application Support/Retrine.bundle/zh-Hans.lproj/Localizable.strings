@@ -5640,3 +5640,27 @@
 "settings.dj.retrine.your_mixes" = "你的合辑";
 
 "settings.dj.retrine.your_name" = "你的名字";
+
+"settings.home.card_style.auto" = "跟随应用布局";
+"settings.home.card_style.sleeve" = "唱片封套";
+"settings.home.card_style.stacked" = "堆叠";
+"settings.home.card_style.title" = "卡片样式";
+
+"settings.particles.aurora" = "极光";
+"settings.particles.color" = "粒子颜色";
+"settings.particles.custom" = "使用自定义颜色";
+"settings.particles.density" = "密度";
+"settings.particles.fire" = "火焰";
+"settings.particles.galaxy" = "星系";
+"settings.particles.magic" = "魔法";
+"settings.particles.nature" = "自然";
+"settings.particles.note" = "粒子会显示在浏览页面上，开启“减弱动态效果”、“低电量模式”或“优化模式”时会自动暂停。";
+"settings.particles.opacity" = "不透明度";
+"settings.particles.preset" = "预设";
+"settings.particles.rain" = "雨滴";
+"settings.particles.reset" = "恢复预设颜色";
+"settings.particles.sakura" = "樱花";
+"settings.particles.size" = "大小";
+"settings.particles.snow" = "雪花";
+"settings.particles.speed" = "速度";
+"settings.particles.title" = "背景粒子";

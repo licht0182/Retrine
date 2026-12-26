@@ -5640,3 +5640,27 @@ Portado de él, en la página Premium, anuncios y privacidad: Ocultar anuncios (
 "settings.dj.retrine.your_mixes" = "Tus mixes";
 
 "settings.dj.retrine.your_name" = "Tu nombre";
+
+"settings.home.card_style.auto" = "Seguir el diseño de la app";
+"settings.home.card_style.sleeve" = "Funda de vinilo";
+"settings.home.card_style.stacked" = "Apilada";
+"settings.home.card_style.title" = "Estilo de tarjeta";
+
+"settings.particles.aurora" = "Aurora boreal";
+"settings.particles.color" = "Color de partículas";
+"settings.particles.custom" = "Usar color personalizado";
+"settings.particles.density" = "Densidad";
+"settings.particles.fire" = "Fuego";
+"settings.particles.galaxy" = "Galaxia";
+"settings.particles.magic" = "Magia";
+"settings.particles.nature" = "Naturaleza";
+"settings.particles.note" = "Las partículas aparecen en las páginas de exploración y se pausan con Reducir movimiento, el modo de bajo consumo o el Modo optimizado.";
+"settings.particles.opacity" = "Opacidad";
+"settings.particles.preset" = "Preajuste";
+"settings.particles.rain" = "Lluvia";
+"settings.particles.reset" = "Restaurar color del preajuste";
+"settings.particles.sakura" = "Sakura";
+"settings.particles.size" = "Tamaño";
+"settings.particles.snow" = "Nieve";
+"settings.particles.speed" = "Velocidad";
+"settings.particles.title" = "Partículas de fondo";

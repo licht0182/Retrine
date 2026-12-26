@@ -5567,3 +5567,27 @@ Premium, 광고 및 개인정보 페이지에서 포팅된 기능: 광고 숨기
 "settings.dj.retrine.your_mixes" = "내 믹스";
 
 "settings.dj.retrine.your_name" = "내 이름";
+
+"settings.home.card_style.auto" = "앱 레이아웃 따르기";
+"settings.home.card_style.sleeve" = "바이닐 슬리브";
+"settings.home.card_style.stacked" = "스택";
+"settings.home.card_style.title" = "카드 스타일";
+
+"settings.particles.aurora" = "오로라";
+"settings.particles.color" = "파티클 색상";
+"settings.particles.custom" = "사용자 지정 색상 사용";
+"settings.particles.density" = "밀도";
+"settings.particles.fire" = "불꽃";
+"settings.particles.galaxy" = "은하수";
+"settings.particles.magic" = "매직";
+"settings.particles.nature" = "자연";
+"settings.particles.note" = "파티클은 탐색 화면에 표시되며 동작 줄이기, 저전력 모드 또는 최적화 모드가 켜지면 자동으로 일시 정지됩니다.";
+"settings.particles.opacity" = "불투명도";
+"settings.particles.preset" = "프리셋";
+"settings.particles.rain" = "비";
+"settings.particles.reset" = "프리셋 색상 복원";
+"settings.particles.sakura" = "벚꽃";
+"settings.particles.size" = "크기";
+"settings.particles.snow" = "눈";
+"settings.particles.speed" = "속도";
+"settings.particles.title" = "배경 파티클";

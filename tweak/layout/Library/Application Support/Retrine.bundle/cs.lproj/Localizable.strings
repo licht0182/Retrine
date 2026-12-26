@@ -5702,3 +5702,27 @@ Copyright (c) GD Studio (README neuvádí rok)
 "settings.dj.retrine.your_mixes" = "Vaše mixy";
 
 "settings.dj.retrine.your_name" = "Vaše jméno";
+
+"settings.home.card_style.auto" = "Podle rozvržení aplikace";
+"settings.home.card_style.sleeve" = "Obal desky";
+"settings.home.card_style.stacked" = "Vrstvená";
+"settings.home.card_style.title" = "Styl karet";
+
+"settings.particles.aurora" = "Polární záře";
+"settings.particles.color" = "Barva částic";
+"settings.particles.custom" = "Použít vlastní barvu";
+"settings.particles.density" = "Hustota";
+"settings.particles.fire" = "Oheň";
+"settings.particles.galaxy" = "Galaxie";
+"settings.particles.magic" = "Magie";
+"settings.particles.nature" = "Příroda";
+"settings.particles.note" = "Částice se zobrazují na stránkách prohlížení a pozastaví se při Omezení pohybu, režimu nízké spotřeby nebo Optimalizovaném režimu.";
+"settings.particles.opacity" = "Krytí";
+"settings.particles.preset" = "Předvolba";
+"settings.particles.rain" = "Déšť";
+"settings.particles.reset" = "Obnovit barvu předvolby";
+"settings.particles.sakura" = "Sakura";
+"settings.particles.size" = "Velikost";
+"settings.particles.snow" = "Sníh";
+"settings.particles.speed" = "Rychlost";
+"settings.particles.title" = "Částice na pozadí";

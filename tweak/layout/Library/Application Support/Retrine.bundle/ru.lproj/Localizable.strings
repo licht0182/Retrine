@@ -5645,3 +5645,27 @@
 "settings.dj.retrine.your_mixes" = "Ваши миксы";
 
 "settings.dj.retrine.your_name" = "Ваше имя";
+
+"settings.home.card_style.auto" = "Как в макете приложения";
+"settings.home.card_style.sleeve" = "Конверт пластинки";
+"settings.home.card_style.stacked" = "Стопка";
+"settings.home.card_style.title" = "Стиль карточек";
+
+"settings.particles.aurora" = "Северное сияние";
+"settings.particles.color" = "Цвет частиц";
+"settings.particles.custom" = "Свой цвет";
+"settings.particles.density" = "Плотность";
+"settings.particles.fire" = "Огонь";
+"settings.particles.galaxy" = "Галактика";
+"settings.particles.magic" = "Магия";
+"settings.particles.nature" = "Природа";
+"settings.particles.note" = "Частицы отображаются на страницах просмотра и приостанавливаются при «Уменьшении движения», режиме энергосбережения или Режиме оптимизации.";
+"settings.particles.opacity" = "Непрозрачность";
+"settings.particles.preset" = "Набор";
+"settings.particles.rain" = "Дождь";
+"settings.particles.reset" = "Сбросить цвет набора";
+"settings.particles.sakura" = "Сакура";
+"settings.particles.size" = "Размер";
+"settings.particles.snow" = "Снег";
+"settings.particles.speed" = "Скорость";
+"settings.particles.title" = "Частицы на фоне";

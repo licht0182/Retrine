@@ -1,4 +1,5 @@
 #import "SGAppBackground.h"
+#import "SGParticles.h"
 #import "SGAppBackgroundStore.h"
 #import "SGAppBackgroundView.h"
 #import "Shared/Player/SGPlayingArtwork.h"
@@ -284,17 +285,43 @@ static void moved(UIView *view) {
     updating = NO;
 }
 
+BOOL SGBackgroundPageRoot(UIView *view) {
+    return isPageRoot(view) && !excluded(view) && canHost(view);
+}
+
+static void (*defaultPage)(UIView *);
+static void (*attachment)(UIView *);
+
+static void defaultMoved(UIView *view) {
+    if (NSThread.isMainThread && view.window && SGBackgroundPageRoot(view)) defaultPage(view);
+}
+
 %group SGBackgroundAttachments
 %hook UIView
 - (void)didMoveToWindow {
     %orig;
-    if (SGBackgroundPaint) moved(self);
+    if (attachment) attachment(self);
 }
 %end
 %end
 
+static void updateAttachment(void) {
+    attachment = SGBackgroundPaint ? moved : defaultPage ? defaultMoved : NULL;
+    if (!attachment) return;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        %init(SGBackgroundAttachments);
+    });
+}
+
+void SGBackgroundObserveDefaultPages(void (*attach)(UIView *)) {
+    defaultPage = attach;
+    updateAttachment();
+}
+
 static void stop(void) {
     SGBackgroundPaint = NULL;
+    updateAttachment();
     [returning removeAllObjects];
     for (CALayer *layer in awaitingSize.allObjects) stopSizing(layer);
     for (UIView *view in fills.keyEnumerator.allObjects) restore(view);
@@ -321,10 +348,10 @@ static void reconcile(void) {
         returning = [NSMapTable weakToStrongObjectsMapTable];
         awaitingSize = [NSHashTable weakObjectsHashTable];
         sizing = [SGBackgroundSizing new];
-        %init(SGBackgroundAttachments);
     }
     updating = YES;
     SGBackgroundPaint = repaint;
+    updateAttachment();
     UIWindow *window = SGAppWindow();
     if (window) scan(window, NO);
     updating = NO;
