@@ -15,6 +15,7 @@
 #import "Redesigned/Player/Player.h"
 #import "Home.h"
 #import "Redesigned/Kit/SGRFocus.h"
+#import "Shared/Home/SGHomeFeed.h"
 #import "Redesigned/Theme/SGRTheme.h"
 
 // Below this a card's picture is a glyph or a placeholder, not a cover.
@@ -177,8 +178,7 @@ static void style(UIView *button) {
         SGRHomeNoteMovingCard(button, NO);
         return;
     }
-    static Class dj;
-    if (!dj) dj = NSClassFromString(@"_TtC30Discovery_MediumDensityCardKit9DJMDCView");
+    Class dj = SGHomeDJCardClass();
     if (dj && [button.superview isKindOfClass:dj]) {
         roundCorners(button, SGRRadiusCard);
         calmDJ(button);
@@ -225,12 +225,11 @@ static void retextedUnder(UILabel *label, BOOL ours, NSString *beforeText, NSAtt
     if (ours) SGRHomeProbeEnd(SGRHomeProbeLabelsMatched, began);
 }
 
+static Class sg_backing;
 static void relayoutButtonAround(UIView *label) {
-    static Class backing;
-    if (!backing) backing = NSClassFromString(@"_TtC19LegacyUI_ECMCoreKit31InteractableLayoutBackingButton");
     UIView *button = label.superview;
-    for (NSUInteger depth = 0; button && depth < 16 && ![button isKindOfClass:backing]; depth++) button = button.superview;
-    if (![button isKindOfClass:backing]) return;
+    for (NSUInteger depth = 0; button && depth < 16 && ![button isKindOfClass:sg_backing]; depth++) button = button.superview;
+    if (![button isKindOfClass:sg_backing]) return;
     NSString *identifier = button.accessibilityIdentifier;
     if (![identifier isEqualToString:@"Shortcut.Card.Home"] && ![identifier isEqualToString:@"Components.UI.HomeCard"]) return;
     if (SGRThemeEnabled()) themeShelfLabels(button);
@@ -263,7 +262,6 @@ static void updateIndicator(UIView *view) {
 // A whole branch can move between cards (or out of Home) without any of its labels
 // changing superview. Propagate membership on those moves, not on every text write.
 static char kInHomeCard;
-static Class sg_backing;
 static void markCardBranch(UIView *view, BOOL inside) {
     if ([view isKindOfClass:sg_backing]) {
         NSString *identifier = view.accessibilityIdentifier;

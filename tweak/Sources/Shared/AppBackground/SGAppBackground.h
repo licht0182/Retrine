@@ -17,7 +17,7 @@ void SGBackgroundRefreshRoot(UIView *root);
 
 // The identified host has its URI before the push, while the creative-work template loads later.
 static inline BOOL SGAlbumPageHost(UIResponder *owner) {
-    return [owner isKindOfClass:objc_lookUpClass("_TtC33Navigation_PageAPIIntegrationImpl35IdentifiedPageHostingViewController")] &&
+    return [owner isKindOfClass:SGClassOnce(objc_lookUpClass("_TtC33Navigation_PageAPIIntegrationImpl35IdentifiedPageHostingViewController"))] &&
         [SGRPageURI(owner, @"URI") hasPrefix:@"spotify:album:"];
 }
 
@@ -35,10 +35,10 @@ static inline NSString *SGBrowsingPage(UIView *view) {
         [identifier isEqual:@"AutocompleteSERPViewController"] ||
         [identifier isEqual:@"FilterSERPViewController"] ||
         [identifier isEqual:@"search.results"]) return @"";
-    if ([view isKindOfClass:objc_lookUpClass("_TtC28YourLibrary_YourLibraryXImpl15YourLibraryView")] ||
-        [view isKindOfClass:objc_lookUpClass("_TtC22YourLibrary_FolderImpl10FolderView")]) return @"library";
-    if ([view isKindOfClass:objc_lookUpClass("_TtC28CreativeWorkPlatform_PageKit24CreativeWorkTemplateView")] ||
-        [view isKindOfClass:objc_lookUpClass("_TtC32CreativeWorkPlatform_TemplateKit12TemplateView")]) return @"detail";
+    if ([view isKindOfClass:SGClassOnce(objc_lookUpClass("_TtC28YourLibrary_YourLibraryXImpl15YourLibraryView"))] ||
+        [view isKindOfClass:SGClassOnce(objc_lookUpClass("_TtC22YourLibrary_FolderImpl10FolderView"))]) return @"library";
+    if ([view isKindOfClass:SGClassOnce(objc_lookUpClass("_TtC28CreativeWorkPlatform_PageKit24CreativeWorkTemplateView"))] ||
+        [view isKindOfClass:SGClassOnce(objc_lookUpClass("_TtC32CreativeWorkPlatform_TemplateKit12TemplateView"))]) return @"detail";
     if (SGCurrentVisualMode() && [view isKindOfClass:UICollectionView.class] &&
         SGClassNamed(view.class, @"SideDrawerListCollectionView")) return @"drawer";
     UIResponder *owner = view.nextResponder;
@@ -46,9 +46,9 @@ static inline NSString *SGBrowsingPage(UIView *view) {
     if (SGDrawerContentController(owner.class)) return @"drawer";
     if (SGAlbumPageHost(owner)) return @"detail";
     if (SGHomeFeedController(owner) ||
-        [owner isKindOfClass:objc_lookUpClass("_TtC19Home_FunkisPageImpl20FunkisViewController")]) return @"home";
-    if ([owner isKindOfClass:objc_lookUpClass("_TtC35ListUXPlatform_FreeTierPlaylistImpl17FTPViewController")] ||
-        [owner isKindOfClass:objc_lookUpClass("_TtC27CollectionArtist_ArtistImpl30CollectionArtistViewController")]) return @"detail";
-    if ([owner isKindOfClass:objc_lookUpClass("_TtC21Browse_BrowsePageImpl24BrowsePageViewController")]) return @"";
+        [owner isKindOfClass:SGClassOnce(objc_lookUpClass("_TtC19Home_FunkisPageImpl20FunkisViewController"))]) return @"home";
+    if ([owner isKindOfClass:SGClassOnce(objc_lookUpClass("_TtC35ListUXPlatform_FreeTierPlaylistImpl17FTPViewController"))] ||
+        [owner isKindOfClass:SGClassOnce(objc_lookUpClass("_TtC27CollectionArtist_ArtistImpl30CollectionArtistViewController"))]) return @"detail";
+    if ([owner isKindOfClass:SGClassOnce(objc_lookUpClass("_TtC21Browse_BrowsePageImpl24BrowsePageViewController"))]) return @"";
     return nil;
 }

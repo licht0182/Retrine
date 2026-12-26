@@ -25,6 +25,7 @@
 #import "HomeArtwork.h"
 #import "HomeCaptions.inc"
 #import "Redesigned/Kit/SGRFocus.h"
+#import "Shared/Home/SGHomeFeed.h"
 #import "Redesigned/Theme/SGRTheme.h"
 
 static const CGFloat kCardShare = 0.6, kWidestCard = 320, kFooter = 76, kSmallest = 80, kHeading = 40;
@@ -366,8 +367,7 @@ static void topLost(UICollectionView *list) {
     sg_blocksKnown = NO;
     sg_largeShelf = nil;
     SGRHomeTintForList(list).color = nil;
-    static Class shelf;
-    if (!shelf) shelf = NSClassFromString(@"_TtC16Home_CarouselKit29TouchCancellingCollectionView");
+    Class shelf = SGHomeShelfClass();
     for (UICollectionViewCell *cell in list.visibleCells) {
         UIView *root = cell.contentView.subviews.firstObject.subviews.firstObject;
         if (shelf && [root isKindOfClass:shelf]) SGRHomeMeasureAgain(root);
@@ -481,8 +481,7 @@ static CGFloat resolvedRowEnd(UICollectionViewLayout *layout) {
 
 %hook _TtC12Element_List18CollectionViewCell
 - (UICollectionViewLayoutAttributes *)preferredLayoutAttributesFittingAttributes:(UICollectionViewLayoutAttributes *)attributes {
-    static Class shelf;
-    if (!shelf) shelf = NSClassFromString(@"_TtC16Home_CarouselKit29TouchCancellingCollectionView");
+    Class shelf = SGHomeShelfClass();
     UIView *content = ((UICollectionViewCell *)self).contentView.subviews.firstObject;
     // Home's sections only, as HomeSections.x tells them: a shelf on another page is not Home's top.
     if (!SGClassNamed(object_getClass(content), @"Home_EvoPageImpl13HomeStructure")) return %orig;
@@ -1059,10 +1058,10 @@ static BOOL styleLargeCard(UIView *card) {
 }
 
 BOOL SGRHomeInTopPicks(UIView *view) {
-    static Class shelf;
-    if (!shelf) shelf = NSClassFromString(@"_TtC16Home_CarouselKit29TouchCancellingCollectionView");
+    Class shelf = SGHomeShelfClass();
+    if (!shelf) return NO;
     for (UIView *v = view; v; v = v.superview) {
-        if (shelf && [v isKindOfClass:shelf]) return objc_getAssociatedObject(((UICollectionView *)v).collectionViewLayout, &kLargeKey) != nil;
+        if ([v isKindOfClass:shelf]) return objc_getAssociatedObject(((UICollectionView *)v).collectionViewLayout, &kLargeKey) != nil;
     }
     return NO;
 }

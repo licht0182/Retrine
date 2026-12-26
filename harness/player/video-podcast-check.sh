@@ -133,6 +133,7 @@ HDR
 cat > "$OUT/vp-artwork-preamble.h" <<'HDR'
 #import <UIKit/UIKit.h>
 #import <objc/runtime.h>
+#import "Core/SGRuntime.h"
 #import "Redesigned/Kit/SGRModeFinish.h"
 BOOL SGRedesignedUI(void) { return YES; }
 #import "vp-margins.inc"

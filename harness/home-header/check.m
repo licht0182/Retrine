@@ -458,7 +458,33 @@ static void checkTurns(CGSize launch, CGSize turned) {
     closePage(page);
 }
 
+@interface DetachedHome : UIView
+@property (nonatomic) BOOL inspected;
+@property (nonatomic) BOOL visitedResponder;
+@end
+@implementation DetachedHome
+- (UIResponder *)nextResponder {
+    _visitedResponder = YES;
+    return super.nextResponder;
+}
+- (NSArray<UIView *> *)subviews {
+    _inspected = YES;
+    return super.subviews;
+}
+@end
+
 static void checkWindows(void) {
+    DetachedHome *offscreen = [DetachedHome new];
+    offscreen.inspected = NO;
+    UIView *unshown = nil;
+    HARNESS_CHECK(!shownPage(offscreen, &unshown) && !offscreen.inspected);
+    UIViewController *other = [UIViewController new];
+    UICollectionViewCell *row = [UICollectionViewCell new];
+    [offscreen addSubview:other.view];
+    [other.view addSubview:row];
+    offscreen.visitedResponder = NO;
+    SGRHomeContentChanged(row);
+    HARNESS_CHECK(!offscreen.visitedResponder);
     HarnessHomePage *page = openPage(kPortrait, YES);
     for (NSUInteger i = 0; i < sizeof kWindows / sizeof kWindows[0]; i++) {
         resize(page, kWindows[i]);

@@ -134,8 +134,7 @@ static NSArray<NSString *> *sg_cachedPlayer;
 #pragma mark - the sheet
 
 static BOOL isCreateSheet(UIViewController *controller) {
-    static Class createClass;
-    if (!createClass) createClass = NSClassFromString(kCreateSheetClass);
+    Class createClass = SGClassOnce(NSClassFromString(kCreateSheetClass));
     return createClass && [controller isKindOfClass:createClass];
 }
 
@@ -144,9 +143,8 @@ static BOOL isCreateSheet(UIViewController *controller) {
 // Matched by class, not by name: NSStringFromClass gives a Swift class's readable name ("Module.Class") on
 // iOS 27, never the mangled one kSheetClass holds.
 static UIViewController *sheetIn(UIViewController *presented) {
-    static Class sheetClass;
-    if (!sheetClass) sheetClass = NSClassFromString(kSheetClass);
     if (!presented) return nil;
+    Class sheetClass = SGClassOnce(NSClassFromString(kSheetClass));
     if ((sheetClass && [presented isKindOfClass:sheetClass]) || isCreateSheet(presented)) return presented;
     if ([presented isKindOfClass:UINavigationController.class]) {
         UIViewController *root = ((UINavigationController *)presented).viewControllers.firstObject;
@@ -370,8 +368,7 @@ static SGRMenuAnchor *anchorIn(UIView *host);
 @end
 
 static UIView *songRow(UIView *button) {
-    static Class listRow;
-    if (!listRow) listRow = NSClassFromString(kListRowClass);
+    Class listRow = SGClassOnce(NSClassFromString(kListRowClass));
     for (UIView *v = button.superview; v; v = v.superview) {
         if ([v isKindOfClass:listRow] || [v.accessibilityIdentifier isEqualToString:@"Components.UI.TrackRowSearch"]) return v;
         if ([v isKindOfClass:UICollectionViewCell.class] || [v isKindOfClass:UITableViewCell.class]) break;

@@ -1047,7 +1047,7 @@ static void bindSliderModel(UISlider *slider, SGRBarRail *rail) {
     NSDictionary *verified = @{@"9.1.90": @"919002269", @"9.2.0": @"920002054",
                                @"9.2.2": @"920202587", @"9.2.4": @"920402656", @"9.2.6": @"920602785"};
     if (!version || ![verified[version] isEqual:build]) return;
-    Class cls = NSClassFromString(@"_TtCO17NowPlaying_ECMKit11ProgressBar6Slider");
+    Class cls = SGClassOnce(NSClassFromString(@"_TtCO17NowPlaying_ECMKit11ProgressBar6Slider"));
     if (![slider isKindOfClass:cls]) return;
     Ivar field = class_getInstanceVariable(cls, "model"), next = class_getInstanceVariable(cls, "seekHandler");
     Ivar speed = class_getInstanceVariable(cls, "animationSpeed");

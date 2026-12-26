@@ -208,7 +208,7 @@ static SGRMixBands *bandsOf(UISlider *slider) {
 
 void SGRPlayerInsertRestingRail(UISlider *slider, UIView *rail) {
     // SponsorBlock mounts above the episode bar, or at index zero without one.
-    Class marks = NSClassFromString(@"SGSponsorBlockMarks"), episode = NSClassFromString(@"_TtCO17NowPlaying_ECMKit11ProgressBar9AudioView");
+    Class marks = NSClassFromString(@"SGSponsorBlockMarks"), episode = SGClassOnce(NSClassFromString(@"_TtCO17NowPlaying_ECMKit11ProgressBar9AudioView"));
     for (UIView *view in slider.subviews.reverseObjectEnumerator) {
         if ([view isKindOfClass:SGRMixBand.class] || [view isKindOfClass:marks] || [view isKindOfClass:episode]) {
             [slider insertSubview:rail aboveSubview:view];

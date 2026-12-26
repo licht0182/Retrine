@@ -161,8 +161,7 @@ static char kSubtitleLabelKey;
 // A loading row names its title Granular.Title; a loaded 9.1.90 row has no such identifier and draws it in
 // RetrievalRowKit's TitleView instead (AlbumNotes.m reads both the same way).
 static UIView *titleBoxOf(UIView *row) {
-    static Class loaded;
-    if (!loaded) loaded = NSClassFromString(@"_TtCC36CreativeWorkPlatform_RetrievalRowKit21RetrievalRowElementUI9TitleView");
+    Class loaded = SGClassOnce(NSClassFromString(@"_TtCC36CreativeWorkPlatform_RetrievalRowKit21RetrievalRowElementUI9TitleView"));
     return SGFindRemembered(row, &kTitleKey, ^BOOL(UIView *v) {
         return [v.accessibilityIdentifier isEqual:@"EncoreConsumerMobile.View.Granular.Title"] || [v isKindOfClass:loaded];
     });
@@ -174,8 +173,7 @@ static UILabel *titleOf(UIView *row) {
 
 // The whole second line, including the badges in a loaded row.
 static UIView *subtitleOf(UIView *row) {
-    static Class loaded;
-    if (!loaded) loaded = NSClassFromString(@"_TtCC36CreativeWorkPlatform_RetrievalRowKit21RetrievalRowElementUI12SubtitleView");
+    Class loaded = SGClassOnce(NSClassFromString(@"_TtCC36CreativeWorkPlatform_RetrievalRowKit21RetrievalRowElementUI12SubtitleView"));
     return SGFindRemembered(row, &kSubtitleKey, ^BOOL(UIView *v) {
         return [v.accessibilityIdentifier isEqual:@"EncoreConsumerMobile.View.Granular.Subtitle"] || [v isKindOfClass:loaded];
     });

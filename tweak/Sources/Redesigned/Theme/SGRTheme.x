@@ -73,23 +73,24 @@ SGRThemePalette *SGRThemePreview(NSString *page) {
     return SGRThemeForPage(page) ?: SGRThemeResolve(SGRThemePreset(SGRThemeDocument()[@"active"]), page, field, SGRIncreaseContrast());
 }
 
-// Main-thread tree walks; a class absent on first use can still load later.
+// Tweak classes may load later, but the app's Swift classes are fixed at launch.
+#define ThemeAppClass(key, name) static Class key(void) { return SGClassOnce(objc_lookUpClass(name)); }
 #define ThemeClass(key, name) static Class key(void) { \
     static Class cls; \
     if (!cls) cls = objc_lookUpClass(name); \
     return cls; \
 }
-ThemeClass(controlsClass, "_TtC20NowPlaying_ModesImpl28PlaybackControlsElementsUnit")
-ThemeClass(folderHeaderClass, "_TtC22YourLibrary_FolderImpl16FolderHeaderView")
+ThemeAppClass(controlsClass, "_TtC20NowPlaying_ModesImpl28PlaybackControlsElementsUnit")
+ThemeAppClass(folderHeaderClass, "_TtC22YourLibrary_FolderImpl16FolderHeaderView")
 ThemeClass(styleCellClass, "SGRLyricsStyleCell")
 ThemeClass(karaokeClass, "SGRKaraokeView")
 ThemeClass(lyricsPageClass, "SGRLyricsPage")
 ThemeClass(textStyleClass, "SGRLyricsTextStylePage")
-ThemeClass(scrollClass, "_TtC21NowPlaying_ScrollImpl23NPVScrollViewController")
-ThemeClass(tapScrollClass, "_TtC21NowPlaying_ScrollImpl28NPVTapToScrollViewController")
-ThemeClass(playerBackgroundClass, "_TtC21NowPlaying_ScrollImpl27NPVBackgroundViewController")
-ThemeClass(searchHeaderClass, "_TtC18Search_FeatureImpl20HeaderViewController")
-ThemeClass(settingsClass, "_TtC21Settings_PlatformImpl26SettingsListViewController")
+ThemeAppClass(scrollClass, "_TtC21NowPlaying_ScrollImpl23NPVScrollViewController")
+ThemeAppClass(tapScrollClass, "_TtC21NowPlaying_ScrollImpl28NPVTapToScrollViewController")
+ThemeAppClass(playerBackgroundClass, "_TtC21NowPlaying_ScrollImpl27NPVBackgroundViewController")
+ThemeAppClass(searchHeaderClass, "_TtC18Search_FeatureImpl20HeaderViewController")
+ThemeAppClass(settingsClass, "_TtC21Settings_PlatformImpl26SettingsListViewController")
 ThemeClass(appBackgroundClass, "SGAppBackgroundView")
 ThemeClass(ambientClass, "SGRPageAmbient")
 ThemeClass(glassClass, "SGRGlassShape")
@@ -103,11 +104,12 @@ ThemeClass(fieldClass, "SGRArtworkField")
 ThemeClass(overlayClass, "SGRPlayerLyricsOverlay")
 ThemeClass(encoreIconClass, "SPTEncoreIconView")
 ThemeClass(homeTintClass, "SGRHomeTintView")
-ThemeClass(libraryRowClass, "_TtC21YourLibrary_CommonKit47YourLibrarySwipeableCollectionViewCellContainer")
-ThemeClass(libraryHeaderClass, "_TtC28YourLibrary_YourLibraryXImpl21YourLibraryHeaderView")
-ThemeClass(homeHeadingButtonClass, "_TtCOOOE11Home_ECMKitO19LegacyUI_ECMCoreKit10Components18SectionHeadingHome2UI7Private28NoIntrinsicContentSizeButton")
+ThemeAppClass(libraryRowClass, "_TtC21YourLibrary_CommonKit47YourLibrarySwipeableCollectionViewCellContainer")
+ThemeAppClass(libraryHeaderClass, "_TtC28YourLibrary_YourLibraryXImpl21YourLibraryHeaderView")
+ThemeAppClass(homeHeadingButtonClass, "_TtCOOOE11Home_ECMKitO19LegacyUI_ECMCoreKit10Components18SectionHeadingHome2UI7Private28NoIntrinsicContentSizeButton")
 ThemeClass(glyphClass, "SGRGlyphView")
-ThemeClass(pageHostingClass, "_TtC33Navigation_PageAPIIntegrationImpl35IdentifiedPageHostingViewController")
+ThemeAppClass(pageHostingClass, "_TtC33Navigation_PageAPIIntegrationImpl35IdentifiedPageHostingViewController")
+#undef ThemeAppClass
 #undef ThemeClass
 
 // These anchors scope ink without giving a header, shelf or track row an opaque background.

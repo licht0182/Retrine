@@ -59,7 +59,7 @@ static BOOL findParts(UIView *view) {
         if ([sub isKindOfClass:UICollectionView.class] && [sub.accessibilityIdentifier isEqualToString:SGRSearchListIdentifier]) {
             sg_list = (UICollectionView *)sub;
         }
-        UIView *scrim = SGRChildOfClass(sub, NSClassFromString(@"_TtCO22Reprise_LiquidGlassKit11LiquidGlass12GradientView"));
+        UIView *scrim = SGRChildOfClass(sub, SGClassOnce(NSClassFromString(@"_TtCO22Reprise_LiquidGlassKit11LiquidGlass12GradientView")));
         if (scrim) sg_scrim = scrim;
     }
     UIView *row = findOutsideList(view, @"SearchToolBar.Header");

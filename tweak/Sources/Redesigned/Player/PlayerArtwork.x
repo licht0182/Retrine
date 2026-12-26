@@ -143,8 +143,7 @@ static UIView *coverIn(UIView *tilt) {
 }
 
 static UIView *coverCellOf(UIView *tilt) {
-    static Class cell;
-    if (!cell) cell = NSClassFromString(@"_TtC28NowPlaying_ContentLayersImpl16CoverArtCellImpl");
+    Class cell = SGClassOnce(NSClassFromString(@"_TtC28NowPlaying_ContentLayersImpl16CoverArtCellImpl"));
     for (UIView *v = tilt.superview; v; v = v.superview) {
         if ([v isKindOfClass:cell]) return v;
     }
@@ -152,8 +151,7 @@ static UIView *coverCellOf(UIView *tilt) {
 }
 
 static UIView *placeholderCoverCellOf(UIView *tilt) {
-    static Class placeholder;
-    if (!placeholder) placeholder = NSClassFromString(@"_TtC28NowPlaying_ContentLayersImpl39VideoFirstPlaceholderCellImplementation");
+    Class placeholder = SGClassOnce(NSClassFromString(@"_TtC28NowPlaying_ContentLayersImpl39VideoFirstPlaceholderCellImplementation"));
     if (!placeholder) return nil;
     for (UIView *v = tilt.superview; v; v = v.superview) {
         Class cls = object_getClass(v);
@@ -1133,8 +1131,7 @@ BOOL SGRPlayerPageMatches(SGRMixPage *page, NSString *uri, NSString *uid) {
 }
 
 static SGRMixPage *imageWrite(UIImageView *bitmap, UIImage *image) {
-    static Class encore;
-    if (!encore) encore = NSClassFromString(@"_TtCE15Encore_MediaKitO16EncoreFoundation6Encore9ImageView");
+    Class encore = SGClassOnce(NSClassFromString(@"_TtCE15Encore_MediaKitO16EncoreFoundation6Encore9ImageView"));
     if (![bitmap.superview isKindOfClass:encore]) return nil;
     UIView *slot = bitmap.superview.superview.superview;
     UICollectionViewCell *cell = (id)coverCellOf(slot.superview);
@@ -2024,8 +2021,7 @@ static UIView *playerImageProxy(UIView *holder) {
 
 static UIView *playerImageHolder(UIView *part) {
     UIView *holder = part.superview;
-    static Class encore;
-    if (!encore) encore = NSClassFromString(@"_TtCE15Encore_MediaKitO16EncoreFoundation6Encore9ImageView");
+    Class encore = SGClassOnce(NSClassFromString(@"_TtCE15Encore_MediaKitO16EncoreFoundation6Encore9ImageView"));
     return [holder isKindOfClass:encore] && playerImageProxy(holder) ? holder : nil;
 }
 

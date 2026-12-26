@@ -2,6 +2,7 @@
 #import <UIKit/UIKit.h>
 #import <objc/runtime.h>
 #include <string.h>
+#import "Core/SGRuntime.h"
 
 // The NPV list pan feeds scrollPanAction: (handleCollapsePan: on regular), but the overlay
 // also has a standalone dismiss/collapse pan. Present/expand belongs to the same delegate.
@@ -16,10 +17,10 @@ static inline BOOL SGRPlayerAncestorPan(UIView *view, UIGestureRecognizer *other
     Class cls = object_getClass(coordinator);
     if (!cls) return NO;
     const char *slot;
-    if (cls == objc_getClass("_TtC19MainUI_TabBarUIImpl25CompactGestureCoordinator") ||
-        cls == objc_getClass("_TtC19MainUI_TabBarUIImpl28DuoDismissGestureCoordinator"))
+    if (cls == SGClassOnce(objc_getClass("_TtC19MainUI_TabBarUIImpl25CompactGestureCoordinator")) ||
+        cls == SGClassOnce(objc_getClass("_TtC19MainUI_TabBarUIImpl28DuoDismissGestureCoordinator")))
         slot = "$__lazy_storage_$_dismissPanGesture";
-    else if (cls == objc_getClass("_TtC19MainUI_TabBarUIImpl18GestureCoordinator"))
+    else if (cls == SGClassOnce(objc_getClass("_TtC19MainUI_TabBarUIImpl18GestureCoordinator")))
         slot = "$__lazy_storage_$_collapsePanGesture";
     else return NO;
     Ivar pan = class_getInstanceVariable(cls, slot);

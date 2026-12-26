@@ -2148,7 +2148,7 @@ static void styleNowPlayingBar(UIViewController *container) {
         if (compact) card.layer.cornerCurve = kCACornerCurveCircular;
         if (!duration && line && !line.hidden) placeUnnamedProgress(line, container.view, frame);
     }
-    Class pagerClass = NSClassFromString(@"_TtC18NowPlaying_BarImpl25InformationCollectionView");
+    Class pagerClass = SGClassOnce(NSClassFromString(@"_TtC18NowPlaying_BarImpl25InformationCollectionView"));
     UIScrollView *pager = (id)SGFirstView(card, ^BOOL(UIView *v) { return [v isKindOfClass:pagerClass]; });
     [sg_swipe followPager:pager artwork:sg_cardArtwork];
 
@@ -2188,7 +2188,7 @@ static void styleNowPlayingBar(UIViewController *container) {
         styleNowPlayingBar(container);
         return;
     }
-    if (child.viewIfLoaded.superview == container.view && [child isKindOfClass:NSClassFromString(@"_TtC18NowPlaying_BarImpl27NowPlayingBarViewController")]) {
+    if (child.viewIfLoaded.superview == container.view && [child isKindOfClass:SGClassOnce(NSClassFromString(@"_TtC18NowPlaying_BarImpl27NowPlayingBarViewController"))]) {
         [child.view setNeedsLayout];
     } else styleNowPlayingBar(container);
 }

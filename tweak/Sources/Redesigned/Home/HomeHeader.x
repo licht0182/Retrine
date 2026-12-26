@@ -141,7 +141,8 @@ static NSArray<UIControl *> *chips(UIStackView *stack) {
 // The chip in effect: selected, or drawn solid with its glass hidden (home-feed-default, trees 2026-10-11).
 static BOOL chosen(UIControl *chip) {
     if (chip.selected) return YES;
-    Class glass = NSClassFromString(@"_TtCO22Reprise_LiquidGlassKit11LiquidGlass13ChipGlassView");
+    Class glass = SGClassOnce(NSClassFromString(@"_TtCO22Reprise_LiquidGlassKit11LiquidGlass13ChipGlassView"));
+    if (!glass) return NO;
     return SGFirstView(chip, ^BOOL(UIView *v) { return v.hidden && [v isKindOfClass:glass]; }) != nil;
 }
 
@@ -154,7 +155,7 @@ static UIColor *chipAccent(UIView *v) {
 }
 
 static UIColor *paintedPill(UIView *view) {
-    return [view isKindOfClass:NSClassFromString(@"_TtC14Home_PillUIKit8PillView")] ? chipAccent(view) : nil;
+    return [view isKindOfClass:SGClassOnce(NSClassFromString(@"_TtC14Home_PillUIKit8PillView"))] ? chipAccent(view) : nil;
 }
 
 static BOOL filterChosen(UIStackView *stack, NSString *identifier) {
@@ -476,7 +477,6 @@ static const NSInteger kFriday = 6;   // NSCalendarUnitWeekday counts Sunday as 
 // Below this opacity (the title's, as it fades) the ring counts as gone and stops turning.
 static const float kFridaySeenOpacity = 0.01f;
 static NSString *const kFridayBrand = @"New Music Friday";
-static NSString *const kFridayBannerClass = @"_TtC19Discovery_BannerKit26FullBleedBannerElementView";
 static NSString *const kShelfHeadingID = @"Components.UI.SectionHeadingHome", *const kHomeCardID = @"Components.UI.HomeCard";
 // A card's picture holder (10.txt:2280-2286), whose image view is Spotify's cover even where Top picks has made the
 // holder transparent and draws a copy of its own.
@@ -553,8 +553,12 @@ static BOOL legacyFeed(void) {
     return SGBelowiOS26() && SGUseLegacyGlass();
 }
 
+static Class fridayBannerClass(void) {
+    return SGClassOnce(NSClassFromString(@"_TtC19Discovery_BannerKit26FullBleedBannerElementView"));
+}
+
 UIImageView *SGRHomeFridayBannerImage(UIView *root) {
-    if (!legacyFeed() || ![root isKindOfClass:NSClassFromString(kFridayBannerClass)]) return nil;
+    if (!legacyFeed() || ![root isKindOfClass:fridayBannerClass()]) return nil;
     UIView *cell = root.superview;
     while (cell && ![cell isKindOfClass:UICollectionViewCell.class]) cell = cell.superview;
     UIView *list = cell.superview;
@@ -780,8 +784,8 @@ static BOOL isFeedPage(UIView *view) {
 // The feed's page in front within `view`, shown in a window: later subviews and their own are drawn over earlier ones,
 // and a branch hidden or fully transparent shows nothing.
 static UIView *frontPageIn(UIView *view) {
-    if (view.hidden || view.alpha <= 0) return nil;
-    if (isFeedPage(view)) return view.window ? view : nil;
+    if (!view.window || view.hidden || view.alpha <= 0) return nil;
+    if (isFeedPage(view)) return view;
     for (UIView *sub in view.subviews.reverseObjectEnumerator) {
         UIView *page = frontPageIn(sub);
         if (page) return page;
@@ -952,8 +956,7 @@ static UIView *fridayCardIn(UIView *content, UIImageView **cover) {
 
 // The Friday banner's picture in the cell.
 static UIImageView *fridayBannerIn(UIView *content) {
-    static Class banner;
-    if (!banner) banner = NSClassFromString(kFridayBannerClass);
+    Class banner = fridayBannerClass();
     __block UIImageView *picture = nil;
     if (banner) SGFirstView(content, ^BOOL(UIView *part) {
         if (![part isKindOfClass:banner]) return NO;
@@ -1037,7 +1040,7 @@ static UIImageView *slotImage(UIView *page, SGRHomeFridayArt *art, SGRHomeFriday
         UIView *content = visibleAt(list, banner).contentView;
         __block UIImageView *image = nil;
         SGFirstView(content, ^BOOL(UIView *v) {
-            if ([v isKindOfClass:NSClassFromString(kFridayBannerClass)]) image = SGRHomeFridayBannerImage(v);
+            if ([v isKindOfClass:fridayBannerClass()]) image = SGRHomeFridayBannerImage(v);
             return image != nil;
         });
         return image;
@@ -1323,7 +1326,7 @@ static BOOL findHeader(UIView *view) {
     UIStackView *stack = nil;
     for (UIView *wrapper in view.subviews) {
         for (UIView *sub in wrapper.subviews) {
-            if ([sub isKindOfClass:NSClassFromString(@"_TtCO22Reprise_LiquidGlassKit11LiquidGlass12GradientView")]) scrim = sub;
+            if ([sub isKindOfClass:SGClassOnce(NSClassFromString(@"_TtCO22Reprise_LiquidGlassKit11LiquidGlass12GradientView"))]) scrim = sub;
             UIStackView *candidate = stackIn(sub);
             for (UIView *part in candidate.arrangedSubviews) {
                 if (!SGRIsAvatar(part) && ![part.accessibilityIdentifier hasPrefix:@"home-feed-"]) continue;
@@ -1950,7 +1953,14 @@ static void scheduleContentProbe(UIView *page) {
 // The page holding a view of what it shows.
 static UIView *feedPageAround(UIView *view) {
     for (UIView *v = view; v; v = v.superview) {
-        if (isFeedPage(v)) return v;
+        UIResponder *owner = v.nextResponder;
+        if (![owner isKindOfClass:UIViewController.class]) continue;
+        if (SGHomeFeedController(owner)) return v;
+        // A section may embed a child controller. Outside Home, stop at the page rather than the window.
+        for (UIViewController *parent = ((UIViewController *)owner).parentViewController; parent; parent = parent.parentViewController) {
+            if (SGHomeFeedController(parent) && [v isDescendantOfView:parent.viewIfLoaded]) return parent.viewIfLoaded;
+        }
+        return nil;
     }
     return nil;
 }

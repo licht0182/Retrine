@@ -69,7 +69,7 @@ static BOOL excluded(UIView *view) {
     UIResponder *owner = view.nextResponder;
     if (![owner isKindOfClass:UIViewController.class]) return NO;
     if ([owner isKindOfClass:objc_lookUpClass("SGPage")] || [owner isKindOfClass:UIAlertController.class] ||
-        [owner isKindOfClass:objc_lookUpClass("_TtC18Search_FeatureImpl20HeaderViewController")]) return YES;
+        [owner isKindOfClass:SGClassOnce(objc_lookUpClass("_TtC18Search_FeatureImpl20HeaderViewController"))]) return YES;
     Class cls = owner.class;
     if (SGDrawerContentController(cls)) return NO;
     if (SGClassNamed(cls, @"NowPlaying") || SGClassNamed(cls, @"NPV") || SGClassNamed(cls, @"Lyrics") ||
@@ -99,8 +99,8 @@ static BOOL candidate(UIView *view, CGColorRef color) {
     return [view isMemberOfClass:UIView.class] || [view isKindOfClass:UIScrollView.class] ||
         [view isKindOfClass:UICollectionReusableView.class] || [view isKindOfClass:UITableViewCell.class] ||
         SGBrowsingPage(view) || SGClassNamed(view.class, @"CellContentView") ||
-        [view isKindOfClass:objc_lookUpClass("_TtC21YourLibrary_CommonKit22YourLibraryContentView")] ||
-        [view isKindOfClass:objc_lookUpClass("_TtC21YourLibrary_CommonKit47YourLibrarySwipeableCollectionViewCellContainer")] ||
+        [view isKindOfClass:SGClassOnce(objc_lookUpClass("_TtC21YourLibrary_CommonKit22YourLibraryContentView"))] ||
+        [view isKindOfClass:SGClassOnce(objc_lookUpClass("_TtC21YourLibrary_CommonKit47YourLibrarySwipeableCollectionViewCellContainer"))] ||
         libraryCard(identifier) || [identifier hasSuffix:@".Row.Library"] ||
         SGClassNamed(view.class, @"ListRow") || SGClassNamed(view.class, @"Shelf") ||
         [identifier hasPrefix:@"Components.UI.RetrievalRowElementUI"] || [identifier isEqual:@"Encore.ListRow"] ||

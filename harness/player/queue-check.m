@@ -293,6 +293,44 @@ static QueueTrack *song(NSString *uid, NSString *title) {
 #ifdef QUEUE_TOUCH_APP
 #import "queue-touch/App.inc"
 #else
+#import <UIKit/UIGestureRecognizerSubclass.h>
+
+@interface SGRQueuePlayerPanBoundary : UIGestureRecognizer
+@end
+
+static BOOL holdsPlayerPan(UIView *start, UIPanGestureRecognizer *pan) {
+    // The separate reorder grip blocks all ancestor pans, but only for touches on a grip.
+    for (UIView *v = start; v; v = v.superview)
+        for (UIGestureRecognizer *gesture in v.gestureRecognizers)
+            if ([gesture isKindOfClass:SGRQueuePlayerPanBoundary.class] &&
+                [gesture shouldBeRequiredToFailByGestureRecognizer:pan]) return YES;
+    return NO;
+}
+
+static void checkPlayerPans(UITableView *table, UIView *host) {
+    UIView *header = [UIView new];
+    [host addSubview:header];
+    NSDictionary *pans = @{@"MainUI_TabBarUIImpl.CompactGestureCoordinator": @"dismissPanGesture",
+                           @"MainUI_TabBarUIImpl.DuoDismissGestureCoordinator": @"dismissPanGesture",
+                           @"MainUI_TabBarUIImpl.GestureCoordinator": @"collapsePanGesture"};
+    for (NSString *name in pans) {
+        __attribute__((objc_precise_lifetime)) NSObject<UIGestureRecognizerDelegate> *coordinator = [NSClassFromString(name) new];
+        HARNESS_CHECK(coordinator && !strcmp(class_getName(object_getClass(coordinator)), name.UTF8String));
+        UIPanGestureRecognizer *dismiss = [coordinator valueForKey:pans[name]];
+        UIPanGestureRecognizer *present = [UIPanGestureRecognizer new];
+        dismiss.delegate = present.delegate = coordinator;
+        [host addGestureRecognizer:dismiss];
+        [host addGestureRecognizer:present];
+        check(table.alwaysBounceVertical && holdsPlayerPan(table, dismiss),
+              [name stringByAppendingString:@": queue bounce takes priority over dismissal"]);
+        check(!holdsPlayerPan(header, dismiss), @"a pull on the player header can still dismiss");
+        check(!holdsPlayerPan(table, present), @"the same delegate's presentation pan remains available");
+        [host removeGestureRecognizer:dismiss];
+        [host removeGestureRecognizer:present];
+    }
+    [header removeFromSuperview];
+}
+
 static NSIndexPath *row(NSInteger section, NSInteger index) {
     return [NSIndexPath indexPathForRow:index inSection:section];
 }
@@ -2170,6 +2208,7 @@ static void run(void) {
            (long)upcomingSection, canMove, firstCell != nil, reorderGrip, musicTable.delaysContentTouches]);
     check(!outer.delaysContentTouches && outer.panGestureRecognizer.enabled,
           @"Music queue clears outer scroll view touch delay while mounted");
+    checkPlayerPans(musicTable, outer.superview);
     NSIndexPath *first = row(upcomingSection,0), *second = row(upcomingSection,1);
     QueuePlayer *bPlayer = [QueuePlayer new];
     bPlayer.currentQueue = [player.currentQueue copy];
