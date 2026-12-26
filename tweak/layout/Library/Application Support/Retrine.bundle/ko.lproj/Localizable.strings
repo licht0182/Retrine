@@ -975,6 +975,8 @@
 "settings.artist.disc.partial" = "일부 곡과 협업 작품만 검색했어요.";
 "settings.artist.disc.reset" = "릴리스 정보 초기화";
 "settings.artist.disc.reset_order" = "아티스트 릴리스 순서 초기화";
+"settings.artist.disc.select_releases" = "릴리스 선택";
+"settings.artist.disc.select_songs" = "곡 선택";
 "settings.artist.disc.type" = "릴리스 유형";
 "settings.artist.disc.unlink" = "앨범 연결 해제";
 "settings.artist.follow_heart.title" = "팔로우 버튼을 하트로 표시";

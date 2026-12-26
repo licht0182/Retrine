@@ -825,6 +825,8 @@
 "settings.artist.disc.partial" = "Prohledala se jen část skladeb a spoluprací.";
 "settings.artist.disc.reset" = "Obnovit údaje o vydání";
 "settings.artist.disc.reset_order" = "Obnovit pořadí vydání interpreta";
+"settings.artist.disc.select_releases" = "Vybrat vydání";
+"settings.artist.disc.select_songs" = "Vybrat skladby";
 "settings.artist.disc.type" = "Typ vydání";
 "settings.artist.disc.unlink" = "Odpojit album";
 "settings.artist.fanart.error" = "Klíč v Klíčence se nepodařilo aktualizovat. Zkuste to znovu.";

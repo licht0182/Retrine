@@ -2,6 +2,14 @@
 
 #define SGRKeyFeaturedReleases @"spotifyglass.redesign.artist.featuredReleases"
 
+UIView *SGRArtistReleasesOrigin(UIViewController *controller);
+
+@interface SGRArtistReleaseRow : NSObject
++ (id)rowOf:(UIView *)content;
++ (NSString *)shapeOf:(UIView *)content;
++ (NSDictionary<NSIndexPath *, id> *)rowsIn:(UICollectionView *)list controller:(UIViewController *)controller;
+@end
+
 @interface SGRArtistDiscography : UIView
 @property (nonatomic, readonly) NSString *artist;
 @property (nonatomic, readonly) NSSet<NSString *> *required;
@@ -15,6 +23,7 @@
 + (void)editNativeRelease:(NSString *)uri title:(NSString *)title artist:(NSString *)artist
                    onPage:(UIView *)page allowMoves:(BOOL)allowMoves anchor:(UIView *)anchor;
 - (instancetype)initWithArtist:(NSString *)artist rows:(NSArray<NSString *> *)rows finished:(dispatch_block_t)finished;
++ (void)layoutReleases:(UICollectionView *)list controller:(UIViewController *)controller;
 - (void)filterHidden:(NSDictionary *)hidden;
 - (void)invalidate;
 @end

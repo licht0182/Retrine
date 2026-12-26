@@ -28,6 +28,20 @@
     return self;
 }
 - (void)dealloc { [_task cancel]; }
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    if (!_listRow) return;
+    BOOL rtl = self.effectiveUserInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft;
+    CGFloat width = self.bounds.size.width, side = self.bounds.size.height - 2 * SGRGrid;
+    _art.frame = CGRectMake(rtl ? width - SGRSideMargin - side : SGRSideMargin, SGRGrid, side, side);
+    _art.layer.cornerRadius = SGRRadiusThumb;
+    CGFloat indent = side + 1.5 * SGRGrid;
+    CGFloat x = SGRSideMargin + (rtl ? 0 : indent);
+    CGFloat textWidth = MAX(0, width - 2 * SGRSideMargin - indent);
+    CGFloat y = (self.bounds.size.height - _title.bounds.size.height - _detail.bounds.size.height) / 2;
+    _title.frame = CGRectMake(x, y, textWidth, _title.bounds.size.height);
+    _detail.frame = CGRectMake(x, CGRectGetMaxY(_title.frame), textWidth, _detail.bounds.size.height);
+}
 - (void)prepareForReuse {
     [super prepareForReuse];
     [_task cancel];

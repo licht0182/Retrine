@@ -988,6 +988,8 @@
 "settings.artist.disc.partial" = "Поиск выполнен только по части треков и совместных работ.";
 "settings.artist.disc.reset" = "Сбросить данные релиза";
 "settings.artist.disc.reset_order" = "Сбросить порядок релизов исполнителя";
+"settings.artist.disc.select_releases" = "Выбрать релизы";
+"settings.artist.disc.select_songs" = "Выбрать треки";
 "settings.artist.disc.type" = "Тип релиза";
 "settings.artist.disc.unlink" = "Отвязать альбом";
 "settings.artist.follow_heart.title" = "Сердце вместо кнопки «Подписаться»";

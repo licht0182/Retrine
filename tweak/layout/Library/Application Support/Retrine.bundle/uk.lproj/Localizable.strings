@@ -821,6 +821,8 @@
 "settings.artist.disc.partial" = "Пошук виконано лише серед частини треків і спільних робіт.";
 "settings.artist.disc.reset" = "Скинути дані релізу";
 "settings.artist.disc.reset_order" = "Скинути порядок релізів виконавця";
+"settings.artist.disc.select_releases" = "Вибрати релізи";
+"settings.artist.disc.select_songs" = "Вибрати треки";
 "settings.artist.disc.type" = "Тип релізу";
 "settings.artist.disc.unlink" = "Від’єднати альбом";
 "settings.artist.fanart.error" = "Не вдалося оновити ключ у В’язці ключів. Спробуйте ще раз.";

@@ -906,6 +906,8 @@
 "settings.artist.disc.partial" = "Sono stati cercati solo alcuni brani e collaborazioni.";
 "settings.artist.disc.reset" = "Ripristina dettagli uscita";
 "settings.artist.disc.reset_order" = "Ripristina ordine uscite artista";
+"settings.artist.disc.select_releases" = "Seleziona uscite";
+"settings.artist.disc.select_songs" = "Seleziona brani";
 "settings.artist.disc.type" = "Tipo di uscita";
 "settings.artist.disc.unlink" = "Scollega album";
 "settings.artist.fanart.error" = "Impossibile aggiornare la chiave nel Portachiavi. Riprova.";

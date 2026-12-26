@@ -988,6 +988,8 @@
 "settings.artist.disc.partial" = "仅搜索了部分歌曲和合作作品。";
 "settings.artist.disc.reset" = "重置发行信息";
 "settings.artist.disc.reset_order" = "重置该艺人的作品顺序";
+"settings.artist.disc.select_releases" = "选择发行作品";
+"settings.artist.disc.select_songs" = "选择歌曲";
 "settings.artist.disc.type" = "发行类型";
 "settings.artist.disc.unlink" = "取消关联专辑";
 "settings.artist.follow_heart.title" = "将关注按钮显示为爱心";

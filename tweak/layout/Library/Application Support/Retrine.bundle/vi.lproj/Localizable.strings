@@ -910,6 +910,8 @@
 "settings.artist.disc.partial" = "Chỉ tìm kiếm được trong một số bài hát và bản hợp tác.";
 "settings.artist.disc.reset" = "Đặt lại thông tin bản phát hành";
 "settings.artist.disc.reset_order" = "Đặt lại thứ tự bản phát hành của nghệ sĩ";
+"settings.artist.disc.select_releases" = "Chọn bản phát hành";
+"settings.artist.disc.select_songs" = "Chọn bài hát";
 "settings.artist.disc.type" = "Loại bản phát hành";
 "settings.artist.disc.unlink" = "Hủy liên kết album";
 "settings.artist.follow_heart.title" = "Biểu tượng trái tim cho nút Theo dõi";

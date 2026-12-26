@@ -28,7 +28,10 @@ static const NSUInteger followingArtistTransfers = 2;
 @implementation SGSpotifyRelease
 - (void)mergeAlbum:(SGSpotifyRelease *)details creditsOnly:(BOOL)creditsOnly {
     if (!creditsOnly) {
-        if (details.kind) self.kind = details.kind;
+        if (details.kind) {
+            self.kind = details.kind;
+            self.ep = details.ep;
+        }
         if (details.title.length) self.title = details.title;
         if (details.image) self.image = details.image;
         if (details.date.length >= self.date.length) self.date = details.date;
@@ -71,7 +74,8 @@ static SGSpotifyRelease *record(NSArray *fields, SGReleaseKind group, BOOL inclu
     switch (SGPBFirst(fields, 4).varint) {
         case 0: release.kind = group == SGAppearsOn ? 0 : group; break;
         case 1: release.kind = SGAlbums; break;
-        case 2: case 4: release.kind = SGSingles; break;
+        case 2: release.kind = SGSingles; break;
+        case 4: release.kind = SGSingles; release.ep = YES; break;
         case 3: release.kind = SGCompilations; break;
         default: return nil;
     }
@@ -146,7 +150,7 @@ NSArray *SGSpotifyFollowingReleases(NSArray *records, NSString *today) {
     return SGSpotifyLatestReleases(dated);
 }
 
-static NSArray *selectGroups(NSArray *fields, NSArray *rows, BOOL *limited) {
+static NSArray *selectGroups(NSArray *fields, NSArray *rows, BOOL full, BOOL *limited) {
     NSMutableOrderedSet *order = [NSMutableOrderedSet orderedSetWithArray:rows ?: @[]];
     NSMutableDictionary *records = [NSMutableDictionary dictionary];
     NSMutableArray *searchOnly = [NSMutableArray array];
@@ -167,15 +171,16 @@ static NSArray *selectGroups(NSArray *fields, NSArray *rows, BOOL *limited) {
             if (!uri) continue;
             [editions addObject:uri];
             if (chosen && ([order containsObject:chosen.uri] || (chosen.title.length && ![order containsObject:uri]))) continue;
-            SGSpotifyRelease *item = record(album, group.number, rows != nil);
+            SGSpotifyRelease *item = record(album, group.number, rows != nil && !full);
             if (item && (!chosen || [order containsObject:uri] || item.title.length)) chosen = item;
         }
-        if (!chosen || (chosen.featured && [order containsObject:chosen.uri])) continue;
+        if (!chosen || (chosen.featured && (full || [order containsObject:chosen.uri]))) continue;
         SGSpotifyRelease *prior = records[chosen.uri];
         if (prior && (!prior.featured || chosen.featured)) continue;
         chosen.editions = editions;
         chosen.artist = name;
-        if ([order containsObject:chosen.uri]) reserved[index]++;
+        if (full) [order addObject:chosen.uri];
+        else if ([order containsObject:chosen.uri]) reserved[index]++;
         else if (optional[index].count < SGReleaseShelfLimit) [optional[index] addObject:chosen.uri];
         else if (rows && chosen.featured) {
             chosen.searchOnly = YES;
@@ -225,7 +230,7 @@ BOOL SGSpotifySplitReleaseBatch(NSMutableArray *pending, NSArray *batch, NSError
     NSArray *_artists;
     NSMutableArray *_batches, *_items;
     NSArray *_rows;
-    BOOL _include;
+    BOOL _include, _full;
     void (^_finished)(NSArray *);
 }
 - (void)dealloc {
@@ -238,6 +243,11 @@ BOOL SGSpotifySplitReleaseBatch(NSMutableArray *pending, NSArray *batch, NSError
 - (void)profile:(NSString *)artist rows:(NSArray *)rows includeFeatured:(BOOL)include finished:(void (^)(NSArray<SGSpotifyRelease *> *))finished {
     _rows = rows;
     _include = include;
+    [self begin:@[artist] finished:finished];
+}
+- (void)discography:(NSString *)artist rows:(NSArray *)rows finished:(void (^)(NSArray<SGSpotifyRelease *> *))finished {
+    _full = YES;
+    _rows = rows;
     [self begin:@[artist] finished:finished];
 }
 - (void)following:(NSArray *)artists finished:(void (^)(NSArray<SGSpotifyRelease *> *))finished {
@@ -267,7 +277,7 @@ BOOL SGSpotifySplitReleaseBatch(NSMutableArray *pending, NSArray *batch, NSError
         NSMutableOrderedSet *needed = [NSMutableOrderedSet orderedSet];
         for (SGSpotifyRelease *item in _items) {
             if (item.searchOnly || (item.featured && !_include)) continue;
-            if (!complete(item) || (_include && item.date.length < 10)) [needed addObject:item.uri];
+            if (!complete(item) || (_include && item.date.length < 10) || (_full && !item.date.length)) [needed addObject:item.uri];
         }
         _batches = SGSpotifyReleaseBatches(needed.array, SGSpotifyAlbumBatchSize);
         [self advance:SGSpotifyAlbumV4];
@@ -278,6 +288,7 @@ BOOL SGSpotifySplitReleaseBatch(NSMutableArray *pending, NSArray *batch, NSError
 - (void)requestBatch:(NSArray *)batch kind:(NSUInteger)kind {
     __weak SGSpotifyReleaseLoad *weakSelf = self;
     NSArray *rows = _rows;
+    BOOL full = _full;
     _transfers[batch] = SGSpotifyMetadataRequest(SGSpotifyExtendedMetadataPath, SGSpotifyExtensionRequest(batch, @[@(kind)]),
         ^(NSData *data, NSInteger status, NSError *error) {
         BOOL artist = kind == SGSpotifyArtistV4;
@@ -288,11 +299,11 @@ BOOL SGSpotifySplitReleaseBatch(NSMutableArray *pending, NSArray *batch, NSError
             if (artist) {
                 NSMutableDictionary *catalogs = [NSMutableDictionary dictionary];
                 SGSpotifyVisitEntities(data, wanted, kind, @"Artist", ^BOOL(NSString *uri, NSArray *fields) {
-                    if ([SGSpotifyEntityURI(fields, @"artist") isEqual:uri]) catalogs[uri] = selectGroups(fields, rows, &limited);
+                    if ([SGSpotifyEntityURI(fields, @"artist") isEqual:uri]) catalogs[uri] = selectGroups(fields, rows, full, &limited);
                     return NO;
                 });
                 found = catalogs;
-            } else found = SGSpotifyReleaseAlbums(data, wanted, rows != nil);
+            } else found = SGSpotifyReleaseAlbums(data, wanted, rows != nil && !full);
         }
         dispatch_async(dispatch_get_main_queue(), ^{
             SGSpotifyReleaseLoad *load = weakSelf;
@@ -328,6 +339,19 @@ BOOL SGSpotifySplitReleaseBatch(NSMutableArray *pending, NSArray *batch, NSError
         return;
     }
     NSSet *required = [NSSet setWithArray:_rows];
+    if (_full) {
+        NSMutableArray *releases = [NSMutableArray array];
+        NSMutableSet *available = [NSMutableSet set];
+        for (SGSpotifyRelease *item in _items) {
+            if (!item.kind || !item.title.length) continue;
+            [releases addObject:item];
+            [available addObject:item.uri];
+        }
+        BOOL ready = required.count && [required isSubsetOfSet:available];
+        _albums = ready ? available : [NSSet set];
+        _finished(ready ? releases : nil);
+        return;
+    }
     NSArray *result = uniqueReleases(_items, required, &_limited);
     NSMutableSet *available = [NSMutableSet set];
     for (SGSpotifyRelease *item in result)

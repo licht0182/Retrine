@@ -420,19 +420,10 @@ static void popularBars(UICollectionViewCell *cell) {
 
 #pragma mark - releases the user hid
 
-// ArtistReleaseRow.swift, looked up by name like the other Swift readers.
-@interface SGRArtistReleaseRow : NSObject
-+ (id)rowOf:(UIView *)content;
-+ (NSString *)shapeOf:(UIView *)content;
-+ (NSDictionary<NSIndexPath *, id> *)rowsIn:(UICollectionView *)list controller:(UIViewController *)controller;
-@end
-
 static Class releasesController;   // CreatorPages_ReleasesPageImpl.ReleasesViewController, Show all's (9.2.2, 9.2.4)
 static NSHashTable<UICollectionView *> *releaseLists;   // lists asked for an artist's releases, asked again on a change
-static char kOriginKey, kHoldKey;
+static char kHoldKey;
 
-// The artist page a Show all list was opened from: the page in the navigation stack's entry right under the one
-// holding the list's Releases controller. nil for any other list, or a Show all reached some other way.
 static UIViewController *showAllController(UICollectionView *list) {
     if (!releasesController || ![list.accessibilityIdentifier isEqualToString:@"Releases.Page.CollectionView"]) return nil;
     UIResponder *responder = list.nextResponder;
@@ -441,15 +432,7 @@ static UIViewController *showAllController(UICollectionView *list) {
 }
 
 static UIView *showAllOrigin(UICollectionView *list) {
-    UIViewController *controller = showAllController(list);
-    if (!controller) return nil;
-    UINavigationController *navigation = controller.navigationController;
-    UIViewController *entry = controller;
-    while (entry.parentViewController && entry.parentViewController != navigation) entry = entry.parentViewController;
-    NSUInteger index = [navigation.viewControllers indexOfObjectIdenticalTo:entry];
-    if (index == NSNotFound || index == 0) return nil;
-    UIView *below = navigation.viewControllers[index - 1].viewIfLoaded;
-    return below ? SGFindRemembered(below, &kOriginKey, ^BOOL(UIView *view) { return SGRArtistPageOf(view) == view; }) : nil;
+    return SGRArtistReleasesOrigin(showAllController(list));
 }
 
 // The cell's content view is the ElementContentView its content configuration made (9.2.2: CollectionViewCell >

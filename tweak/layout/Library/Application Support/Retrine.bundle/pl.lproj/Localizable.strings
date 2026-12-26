@@ -731,6 +731,8 @@
 "settings.artist.disc.partial" = "Przeszukano tylko część utworów i współprac.";
 "settings.artist.disc.reset" = "Resetuj szczegóły wydania";
 "settings.artist.disc.reset_order" = "Resetuj kolejność wydań wykonawcy";
+"settings.artist.disc.select_releases" = "Wybierz wydania";
+"settings.artist.disc.select_songs" = "Wybierz utwory";
 "settings.artist.disc.type" = "Typ wydania";
 "settings.artist.disc.unlink" = "Odłącz album";
 "settings.artist.fanart.error" = "Nie udało się zaktualizować klucza w Pęku kluczy. Spróbuj ponownie.";
