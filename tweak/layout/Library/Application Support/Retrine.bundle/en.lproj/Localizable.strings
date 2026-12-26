@@ -94,25 +94,25 @@
 "clover.import.unsupported" = "Unsupported file. For WGSL, select the entire draft ZIP rather than one file from inside it.";
 "clover.import.use" = "Use now";
 
-"clover.library.beads" = "Liquid beads";
 "clover.library.contract" = "Unsupported shader contract.";
 "clover.library.fragment" = "No fragment function in the file.";
-"clover.library.glint" = "Silver glint";
 "clover.library.image" = "Invalid image slot or filename.";
 "clover.library.images" = "Missing images: %@";
-"clover.library.intensity" = "Intensity";
 "clover.library.kind" = "Unknown shader kind.";
 "clover.library.layers" = "Choose at least one valid layer: behind, glass or front.";
 "clover.library.lyrics" = "Synced lyrics (built-in)";
+"clover.library.metaballs" = "Metaballs";
 "clover.library.missing" = "%@ (missing)";
+"clover.library.orbit" = "Orbit Cat";
 "clover.library.package" = "Invalid package or missing generated Metal source.";
 "clover.library.prism" = "Prism (built-in)";
 "clover.library.read" = "The file could not be read.";
+"clover.library.ripple" = "Ripple";
+"clover.library.sheen" = "Sheen";
 "clover.library.sidecar" = "Invalid JSON sidecar.";
-"clover.library.signal" = "Sound ribbon";
 "clover.library.style" = "Invalid or unsupported Lock Screen style.";
-"clover.library.tide" = "Tidal rings";
 "clover.library.vertex" = "No vertex function in the file (the shader must bring its own).";
+"clover.library.waveform" = "Waveform";
 
 "clover.lock.cache" = "Checking cache…";
 "clover.lock.card" = "Card ready";

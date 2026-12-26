@@ -110,12 +110,12 @@
 "clover.import.metal" = "Metal není k dispozici.";
 "clover.import.size" = "Vyber čitelný neprázdný soubor do 8 MB.";
 "clover.import.success" = "Import dokončen";
-"clover.library.beads" = "Kapky vody";
-"clover.library.glint" = "Stříbrný odlesk";
-"clover.library.intensity" = "Intenzita";
+"clover.library.metaballs" = "Splývající kapky";
+"clover.library.sheen" = "Odlesk";
+"clover.library.orbit" = "Kočka na oběžné dráze";
 "clover.library.layers" = "Vyberte alespoň jednu platnou vrstvu: behind, glass nebo front.";
-"clover.library.signal" = "Zvuková stuha";
-"clover.library.tide" = "Kruhy na vodě";
+"clover.library.waveform" = "Zvuková vlna";
+"clover.library.ripple" = "Kruhy na vodě";
 "clover.import.unsupported" = "Nepodporovaný soubor. U WGSL vyber celý ZIP s konceptem, ne jen jeden soubor z něj.";
 "clover.import.use" = "Použít hned";
 

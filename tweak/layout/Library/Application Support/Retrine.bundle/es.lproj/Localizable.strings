@@ -62,12 +62,12 @@
 "clover.import.metal" = "Metal no está disponible.";
 "clover.import.size" = "Elige un archivo legible y no vacío de hasta 8 MB.";
 "clover.import.success" = "Importado";
-"clover.library.beads" = "Gotas de agua";
-"clover.library.glint" = "Destello plateado";
-"clover.library.intensity" = "Intensidad";
+"clover.library.metaballs" = "Gotas que se fusionan";
+"clover.library.sheen" = "Reflejo";
+"clover.library.orbit" = "Gato en órbita";
 "clover.library.layers" = "Elige al menos una capa válida: behind, glass o front.";
-"clover.library.signal" = "Cinta sonora";
-"clover.library.tide" = "Ondas concéntricas";
+"clover.library.waveform" = "Forma de onda";
+"clover.library.ripple" = "Ondas concéntricas";
 "clover.import.unsupported" = "Archivo no compatible. Para WGSL, selecciona todo el ZIP del borrador en lugar de un archivo suelto de su interior.";
 "clover.import.use" = "Usar ahora";
 

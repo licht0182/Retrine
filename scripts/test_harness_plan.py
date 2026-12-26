@@ -881,7 +881,7 @@ class BuildInputSelection(unittest.TestCase):
     def test_locale_inputs(self):
         readers = {
             "en": ["SponsorBlock screens", "Update page"],
-            "ko": ["Artist hidden releases", "SponsorBlock screens", "Update page"],
+            "ko": ["Artist hidden releases", "Clover shaders", "SponsorBlock screens", "Update page"],
             "uk": ["Artist hidden releases", "SponsorBlock screens"],
         }
         for locale in LOCALES:

@@ -113,13 +113,13 @@
 "clover.import.unsupported" = "File non supportato. Per WGSL, seleziona l'intero ZIP della bozza anziché un singolo file al suo interno.";
 "clover.import.use" = "Usa ora";
 
-"clover.library.beads" = "Perle liquide";
+"clover.library.metaballs" = "Gocce fluide";
 "clover.library.contract" = "Contratto shader non supportato.";
 "clover.library.fragment" = "Nessuna funzione fragment nel file.";
-"clover.library.glint" = "Bagliore d'argento";
+"clover.library.sheen" = "Riflesso";
 "clover.library.image" = "Slot immagine o nome file non valido.";
 "clover.library.images" = "Immagini mancanti: %@";
-"clover.library.intensity" = "Intensità";
+"clover.library.orbit" = "Gatto in orbita";
 "clover.library.kind" = "Tipo di shader sconosciuto.";
 "clover.library.layers" = "Scegli almeno un livello valido: behind, glass o front.";
 "clover.library.lyrics" = "Testi sincronizzati (integrato)";
@@ -128,9 +128,9 @@
 "clover.library.prism" = "Prisma (integrato)";
 "clover.library.read" = "Impossibile leggere il file.";
 "clover.library.sidecar" = "File sidecar JSON non valido.";
-"clover.library.signal" = "Nastro sonoro";
+"clover.library.waveform" = "Forma d’onda";
 "clover.library.style" = "Stile della schermata di blocco non valido o non supportato.";
-"clover.library.tide" = "Anelli di marea";
+"clover.library.ripple" = "Cerchi sull’acqua";
 "clover.library.vertex" = "Nessuna funzione vertex nel file (lo shader deve fornire la propria).";
 
 "clover.lock.cache" = "Controllo cache…";

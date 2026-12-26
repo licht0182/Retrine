@@ -1056,6 +1056,9 @@ static void runChecks(UIWindowScene *scene) {
         incoming[SGKeyDJQueueSession] = @{@"currentUID":@"foreign"};
         importSettings(incoming, store, sliders);
         HARNESS_CHECK([[store persistentDomainForName:suite] isEqual:player]);
+        NSDictionary *bundled = @{SGKeyShaderPortAmbience:@YES, SGKeyShaderPortTabBar:@"retrine.tab.ripple"};
+        importSettings(exportSettings(bundled), store, player);
+        HARNESS_CHECK([[[store persistentDomainForName:suite] objectForKey:SGKeyShaderPortTabBar] isEqual:@"retrine.tab.ripple"]);
         HARNESS_CHECK(!exportSettings(@{SGRKeyQueueSearchStyle:@3, SGRKeyLyricsOptionsStyle:@(-1),
                                         SGRKeyLyricsTimestampStyle:@1.5}).count);
         for (NSNumber *pip in @[@YES, @NO]) {

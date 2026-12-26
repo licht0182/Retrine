@@ -89,6 +89,7 @@ static void checkLegacyScrub(SGHarnessChrome *chrome, UIView *platter, BOOL canc
 }
 
 extern void SGHarnessCheckRail(UIView *root, BOOL minimized);
+extern void SGHarnessInstallRail(void);
 static void checkQuietRail(UIView *host) {
     NSString *source = @"#include <metal_stdlib>\nusing namespace metal;\n"
         "struct Frame {float4 railPress, railRect;};"
@@ -113,7 +114,8 @@ static void runLegacy(UIWindow *window) {
     BOOL one = [args containsObject:@"single"], three = [args containsObject:@"trio"];
     BOOL regular = [args containsObject:@"regular"];
     BOOL rail = [args containsObject:@"rail"];
-    SGShaderPortSetPick(SGShaderPortSpotTabBar, rail ? @"builtin:rail.tide" : nil);
+    if (rail) SGHarnessInstallRail();
+    SGShaderPortSetPick(SGShaderPortSpotTabBar, rail ? @"workshop:layers" : nil);
     NSArray *split = one ? @[] : @[@{@"id":@"Search"},@{@"id":@"Create"}];
     SGSetEnabled(SGRKeyNavbar,YES);
     SGSetEnabled(SGRKeyNavbarSymbols,YES);
@@ -188,7 +190,7 @@ static void runLegacy(UIWindow *window) {
                 }
                 return NO;
             })());
-            SGShaderPortSetPick(SGShaderPortSpotTabBar,@"builtin:rail.tide");
+            SGShaderPortSetPick(SGShaderPortSpotTabBar,@"workshop:layers");
             [chrome.view layoutIfNeeded];
         }
         UIView *mainLens = viewsNamed(main, @"SGRLegacyLens").firstObject;

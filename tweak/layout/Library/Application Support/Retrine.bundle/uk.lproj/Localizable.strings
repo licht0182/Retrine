@@ -118,12 +118,12 @@
 "clover.import.metal" = "Metal недоступний.";
 "clover.import.size" = "Виберіть читабельний непорожній файл до 8 МБ.";
 "clover.import.success" = "Імпортовано";
-"clover.library.beads" = "Краплі води";
-"clover.library.glint" = "Сріблястий відблиск";
-"clover.library.intensity" = "Інтенсивність";
+"clover.library.metaballs" = "Краплі, що зливаються";
+"clover.library.sheen" = "Відблиск";
+"clover.library.orbit" = "Кіт на орбіті";
 "clover.library.layers" = "Виберіть принаймні один допустимий шар: behind, glass або front.";
-"clover.library.signal" = "Звукова стрічка";
-"clover.library.tide" = "Кола на воді";
+"clover.library.waveform" = "Звукова хвиля";
+"clover.library.ripple" = "Кола на воді";
 "clover.import.unsupported" = "Непідтримуваний файл. Для WGSL виберіть увесь ZIP чернетки, а не окремий файл усередині.";
 "clover.import.use" = "Використати зараз";
 

@@ -80,12 +80,12 @@
 "clover.import.metal" = "Metal jest niedostępny.";
 "clover.import.size" = "Wybierz czytelny, niepusty plik o rozmiarze do 8 MB.";
 "clover.import.success" = "Zaimportowane";
-"clover.library.beads" = "Krople wody";
-"clover.library.glint" = "Srebrny błysk";
-"clover.library.intensity" = "Intensywność";
+"clover.library.metaballs" = "Łączące się krople";
+"clover.library.sheen" = "Połysk";
+"clover.library.orbit" = "Kot na orbicie";
 "clover.library.layers" = "Wybierz co najmniej jedną prawidłową warstwę: behind, glass lub front.";
-"clover.library.signal" = "Wstęga dźwięku";
-"clover.library.tide" = "Kręgi na wodzie";
+"clover.library.waveform" = "Fala dźwiękowa";
+"clover.library.ripple" = "Kręgi na wodzie";
 "clover.import.unsupported" = "Nieobsługiwany plik. Dla WGSL wybierz cały plik ZIP szkicu zamiast pojedynczego pliku ze środka.";
 "clover.import.use" = "Użyj teraz";
 "clover.library.contract" = "Nieobsługiwany kontrakt shadera.";

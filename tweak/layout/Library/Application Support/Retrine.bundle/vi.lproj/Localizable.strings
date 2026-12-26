@@ -39,12 +39,12 @@
 "clover.import.metal" = "Metal không khả dụng.";
 "clover.import.size" = "Chọn tệp không rỗng, có thể đọc được và dung lượng tối đa 8 MB.";
 "clover.import.success" = "Đã nhập";
-"clover.library.beads" = "Giọt nước";
-"clover.library.glint" = "Ánh bạc";
-"clover.library.intensity" = "Cường độ";
+"clover.library.metaballs" = "Giọt nước hòa quyện";
+"clover.library.sheen" = "Ánh sáng lướt qua";
+"clover.library.orbit" = "Mèo trên quỹ đạo";
 "clover.library.layers" = "Chọn ít nhất một lớp hợp lệ: behind, glass hoặc front.";
-"clover.library.signal" = "Dải âm thanh";
-"clover.library.tide" = "Gợn sóng tròn";
+"clover.library.waveform" = "Dạng sóng";
+"clover.library.ripple" = "Gợn sóng";
 "clover.import.unsupported" = "Tệp không được hỗ trợ. Với WGSL, hãy chọn toàn bộ tệp ZIP bản nháp thay vì một tệp riêng lẻ bên trong.";
 "clover.import.use" = "Dùng ngay";
 

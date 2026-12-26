@@ -62,12 +62,12 @@
 "clover.import.metal" = "Metal недоступен.";
 "clover.import.size" = "Выберите непустой читаемый файл размером до 8 МБ.";
 "clover.import.success" = "Импортировано";
-"clover.library.beads" = "Капли воды";
-"clover.library.glint" = "Серебристый блик";
-"clover.library.intensity" = "Интенсивность";
+"clover.library.metaballs" = "Сливающиеся капли";
+"clover.library.sheen" = "Блик";
+"clover.library.orbit" = "Кот на орбите";
 "clover.library.layers" = "Укажите хотя бы один допустимый слой: behind, glass или front.";
-"clover.library.signal" = "Звуковая лента";
-"clover.library.tide" = "Круги на воде";
+"clover.library.waveform" = "Звуковая волна";
+"clover.library.ripple" = "Круги на воде";
 "clover.import.unsupported" = "Неподдерживаемый файл. Для WGSL выберите весь ZIP-архив черновика, а не отдельный файл из него.";
 "clover.import.use" = "Использовать сейчас";
 

@@ -408,12 +408,12 @@
 "clover.import.metal" = "Metal을 사용할 수 없습니다.";
 "clover.import.size" = "읽을 수 있고 비어 있지 않은 8 MB 이하의 파일을 선택하세요.";
 "clover.import.success" = "가져오기 완료";
-"clover.library.beads" = "물방울";
-"clover.library.glint" = "은빛 반짝임";
-"clover.library.intensity" = "강도";
+"clover.library.metaballs" = "물방울";
+"clover.library.sheen" = "빛줄기";
+"clover.library.orbit" = "궤도를 도는 고양이";
 "clover.library.layers" = "behind, glass, front 중 하나 이상의 레이어를 지정하세요.";
-"clover.library.signal" = "소리 물결";
-"clover.library.tide" = "원형 파문";
+"clover.library.waveform" = "음파";
+"clover.library.ripple" = "잔물결";
 "clover.import.unsupported" = "지원하지 않는 파일입니다. WGSL의 경우 내부 파일 하나가 아니라 드래프트 ZIP 전체를 선택하세요.";
 "clover.import.use" = "지금 사용";
 

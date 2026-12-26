@@ -56,6 +56,7 @@ TWEAK = "tweak/Sources"
 HARNESSES = [
     {"name": "Clover shaders", "dir": "shader-port", "theos": True,
      "inputs": ["tweak/Sources/Redesigned/ShaderPort/SGRShaderPlayer.m",
+                "tweak/layout/Library/Application Support/Retrine.bundle/ko.lproj/Localizable.strings",
                 "tweak/layout/Library/Application Support/Retrine.bundle/CloverLyrics/Iris.json",
                 "tweak/layout/Library/Application Support/Retrine.bundle/CloverLyrics/Levels.json",
                 "tweak/layout/Library/Application Support/Retrine.bundle/CloverLyrics/Trace.json",

@@ -62,12 +62,12 @@
 "clover.import.metal" = "Metal 不可用。";
 "clover.import.size" = "请选择可读、非空且不超过 8 MB 的文件。";
 "clover.import.success" = "已导入";
-"clover.library.beads" = "水珠";
-"clover.library.glint" = "银光";
-"clover.library.intensity" = "强度";
+"clover.library.metaballs" = "交融水珠";
+"clover.library.sheen" = "流光";
+"clover.library.orbit" = "环绕小猫";
 "clover.library.layers" = "请至少选择一个有效图层：behind、glass 或 front。";
-"clover.library.signal" = "声波飘带";
-"clover.library.tide" = "水波纹";
+"clover.library.waveform" = "波形";
+"clover.library.ripple" = "水波纹";
 "clover.import.unsupported" = "不支持的文件。对于 WGSL，请选择整个草稿 ZIP，而不是其中单个文件。";
 "clover.import.use" = "立即使用";
 
