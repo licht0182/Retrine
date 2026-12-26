@@ -1566,12 +1566,22 @@ NSArray<NSString *> *SGHarnessVisibleTabs(UITabBar *bar);
 @end
 
 #ifdef HARNESS_COMPOSED
+@interface _TtC19NowPlaying_ViewImpl24NowPlayingViewController : UIViewController
+@end
+@implementation _TtC19NowPlaying_ViewImpl24NowPlayingViewController
+@end
+
 API_AVAILABLE(ios(18.0))
 @interface _TtC23NavigationUI_TabBarImpl21NativeTabBarContainer : UITabBarController <UITabBarControllerDelegate>
 @end
 @implementation _TtC23NavigationUI_TabBarImpl21NativeTabBarContainer
-- (BOOL)tabBarController:(UITabBarController *)controller shouldSelectTab:(UITab *)tab { return YES; }
-- (void)tabBarController:(UITabBarController *)controller didSelectTab:(UITab *)tab previousTab:(UITab *)previous {}
+- (BOOL)tabBarController:(UITabBarController *)controller shouldSelectTab:(UITab *)tab {
+    HARNESS_CHECK(![tab.identifier isEqual:@"retrine.radio"]);
+    return YES;
+}
+- (void)tabBarController:(UITabBarController *)controller didSelectTab:(UITab *)tab previousTab:(UITab *)previous {
+    HARNESS_CHECK(![tab.identifier isEqual:@"retrine.radio"] && ![previous.identifier isEqual:@"retrine.radio"]);
+}
 @end
 
 static void runSystemTabs(UIWindow *window) {
@@ -1607,6 +1617,26 @@ static void runSystemTabs(UIWindow *window) {
             SGRRefreshTabBar();
             HARNESS_CHECK(([controller.tabs isEqual:@[home, search, create]] && [search.title isEqual:@"Search"]));
             HARNESS_CHECK([controller tabBarController:controller shouldSelectTab:home] && sgHarnessSelections == 1);
+            SGSetInt(SGRKeyRadioPlacement, SGRRadioTab);
+            SGRRefreshTabBar();
+            UITab *radio = controller.tabs.lastObject;
+            HARNESS_CHECK([radio.identifier isEqual:@"retrine.radio"]);
+            HARNESS_CHECK([controller tabBarController:controller shouldSelectTab:radio]);
+            controller.selectedTab = radio;
+            [controller tabBarController:controller didSelectTab:radio previousTab:search];
+            UIViewController *page = controller.selectedViewController;
+            HARNESS_CHECK([page.view.accessibilityIdentifier isEqual:@"radio.browser"] && !controller.presentedViewController);
+            SGRRefreshTabBar();
+            HARNESS_CHECK(controller.selectedTab == radio);
+            HARNESS_CHECK([controller tabBarController:controller shouldSelectTab:home]);
+            controller.selectedTab = home;
+            [controller tabBarController:controller didSelectTab:home previousTab:radio];
+            HARNESS_CHECK([controller tabBarController:controller shouldSelectTab:radio]);
+            controller.selectedTab = radio;
+            HARNESS_CHECK(controller.selectedViewController == page);
+            SGSetInt(SGRKeyRadioPlacement, SGRRadioDisabled);
+            SGRRefreshTabBar();
+            HARNESS_CHECK(controller.selectedTab == home && ![controller.tabs containsObject:radio]);
             puts("[harness] PASS system tabs");
             exit(0);
         });

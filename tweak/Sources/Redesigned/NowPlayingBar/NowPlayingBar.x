@@ -117,6 +117,30 @@ UIView *SGRNowPlayingArtworkView(void) {
 // sits over the card in the same view, so it sinks with it; the glass itself never fades (SGRGlass.h).
 static BOOL sg_cardPressed;
 
+#import "Redesigned/Radio/RadioNowPlaying.h"
+#import "Redesigned/Radio/RadioPlayer.h"
+
+static __weak UIView *sg_radioMini;
+static __weak UIView *sg_radioHiddenContent;
+
+static void placeRadioMini(UIView *host, UIView *bar, UIView *mini, CGRect frame, CGFloat radius) {
+    if (sg_radioMini.superview != host || sg_radioMini != mini) [sg_radioMini removeFromSuperview];
+    if (sg_radioHiddenContent != bar || !mini) {
+        sg_radioHiddenContent.accessibilityElementsHidden = NO;
+        sg_radioHiddenContent = nil;
+    }
+    sg_radioMini = mini;
+    if (!mini) return;
+    if (bar != host && !bar.accessibilityElementsHidden) {
+        bar.accessibilityElementsHidden = YES;
+        sg_radioHiddenContent = bar;
+    }
+    if (mini.superview != host) [host addSubview:mini];
+    else if (host.subviews.lastObject != mini) [host bringSubviewToFront:mini];
+    mini.frame = frame;
+    mini.layer.cornerRadius = radius;
+}
+
 static void pressCard(BOOL pressed, BOOL animated) {
     UIView *host = sg_container.viewIfLoaded;
     UIView *glass = sg_cardGlass;
@@ -666,6 +690,7 @@ static const CGFloat kNextGlyphSize = 15;
 // Spotify's row is 40 pt high, so a hit test that reaches Next only through the row never sees the target's top and
 // bottom 2 pt.
 static UIView *nextButtonHit(UIView *host, CGPoint point, UIEvent *event) {
+    if (sg_radioMini.window) return nil;
     UIView *next = sg_nextButton;
     if (!next.window || ![next isDescendantOfView:host]) return nil;
     // As UIKit's own hit test would: nothing hidden, faded out or closed to touches between Next and the host.
@@ -1259,7 +1284,7 @@ static CGRect capsuleIn(UIView *page) {
 
 static UIView *capsuleHit(UIView *page, CGPoint point, UIEvent *event) {
     if (!CGRectContainsPoint(capsuleIn(page), point)) return nil;
-    UIView *bar = sg_container.childViewControllers.firstObject.viewIfLoaded;
+    UIView *bar = sg_radioMini ?: sg_container.childViewControllers.firstObject.viewIfLoaded;
     return [bar hitTest:[page convertPoint:point toView:bar] withEvent:event];
 }
 
@@ -2074,7 +2099,9 @@ static void styleNowPlayingBar(UIViewController *container) {
     UIView *card = sg_card;
     if (!card || !isGoodCard(card, bar, marker) || [strip isDescendantOfView:card]) card = sg_card = chooseCard(bar, marker, strip);
     UIView *duration = SGBarDuration(bar);
-    BOOL hideProgress = SGHidden(SGRHideBarProgress);
+    UIView *mini = SGRRadioMiniPlayer(sg_radioMini);
+    if (!mini && sg_radioMini) placeRadioMini(nil, nil, nil, CGRectZero, 0);
+    BOOL hideProgress = mini || SGHidden(SGRHideBarProgress);
     if (!hideProgress && !duration.subviews.count) duration = nil;
     UIView *line = duration ?: (card ? unnamedProgress(card) : nil);
     if (duration) sg_progress = nil;
@@ -2166,6 +2193,7 @@ static void styleNowPlayingBar(UIViewController *container) {
     refreshMiniTint();
     SGRLookDressCard(glass, bar, radius);
     placeStripGlass(container.view, strip, frame, stripAbove);
+    if (mini) placeRadioMini(container.view, bar, mini, frame, radius);
     watchCard(container.view, frame, radius);
 
     static dispatch_once_t once;
@@ -2299,6 +2327,10 @@ static SGRBarOptionsWatcher *sg_optionsWatcher;
     };
     %init;
     sg_swipe = [SGRBarSwipe new];
+    [NSNotificationCenter.defaultCenter addObserverForName:SGRRadioDidChange object:nil queue:nil usingBlock:^(NSNotification *note) {
+        UIViewController *container = sg_container;
+        if (container.isViewLoaded) styleNowPlayingBar(container);
+    }];
     [NSNotificationCenter.defaultCenter addObserverForName:SGPageThemeDidChange object:nil queue:nil usingBlock:^(NSNotification *note) {
         for (SGRBarText *text in sg_barTexts.allObjects) {
             text.title.textColor = SGRLookNow().barInk ?: SGRBarTextInk(NO);

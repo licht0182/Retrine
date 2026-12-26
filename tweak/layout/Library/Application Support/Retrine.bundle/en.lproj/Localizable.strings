@@ -536,7 +536,13 @@
 
 "radio.classical" = "Classical";
 
+"radio.collapse" = "Minimize player";
+
+"radio.country" = "Country";
+
 "radio.electronic" = "Electronic";
+
+"radio.empty" = "No stations found";
 
 "radio.energy" = "Energy";
 
@@ -550,9 +556,19 @@
 
 "radio.jazz" = "Jazz";
 
+"radio.language" = "Language";
+
 "radio.live" = "Live";
 
+"radio.local" = "Local";
+
+"radio.local_first" = "Local stations first";
+
 "radio.lofi" = "Lo-fi";
+
+"radio.next" = "Next station";
+
+"radio.now_playing" = "Now playing";
 
 "radio.pause" = "Pause";
 
@@ -564,13 +580,23 @@
 
 "radio.pop" = "Pop";
 
+"radio.previous" = "Previous station";
+
+"radio.region" = "Region";
+
 "radio.retry" = "Retry";
 
 "radio.rock" = "Rock";
 
+"radio.route" = "AirPlay";
+
+"radio.search" = "Search stations";
+
 "radio.shelf" = "Home shelf";
 
 "radio.sleep" = "Sleep";
+
+"radio.stations" = "Stations";
 
 "radio.stop" = "Stop";
 

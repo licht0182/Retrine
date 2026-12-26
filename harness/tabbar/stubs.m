@@ -8,6 +8,8 @@
 #import "Shared/Haptics/Haptics.h"
 #import "Shared/Player/SGLastTrack.h"
 #import "Redesigned/Radio/RadioStream.h"
+#import "Redesigned/Radio/RadioDirectory.h"
+#import "../harness-fail.h"
 
 SGAppFont SGAppFontDrawn(void) { return SGAppFontSystem; }
 
@@ -81,7 +83,20 @@ void SGTapHeld(NSString *place) {
 void SGTapSpeak(UIView *view, NSString *place) {}
 void SGTapActionsChanged(void) {}
 
-// The full player never covers the mini player in this harness.
+@class SGRArtworkField;
+__weak UIView *sgHarnessRadioField;
+SGRArtworkField *SGRPlayerField(void) { return (id)sgHarnessRadioField; }
+BOOL SGRPlayerIsVisible(void) { return sgHarnessRadioField.window != nil; }
+CGFloat SGRPlayerCoverRadius(void) { return 12; }
+UIFont *SGRPlayerTitleFont(UIContentSizeCategory largest) { return [UIFont boldSystemFontOfSize:22]; }
+UIFont *SGRPlayerArtistFont(UIContentSizeCategory largest) { return [UIFont systemFontOfSize:17]; }
+SGRStation *sgHarnessDiscoveredStation;
+void SGRRadioDiscover(NSString *country, void (^receive)(NSArray<SGRStation *> *)) {
+    NSArray *stations = SGRStations(SGRRadioAll);
+    if (sgHarnessDiscoveredStation) stations = [stations arrayByAddingObject:sgHarnessDiscoveredStation];
+    dispatch_async(dispatch_get_main_queue(), ^{ receive(stations); });
+}
+void SGRRadioDownload(NSURL *url, void (^receive)(NSData *)) { HARNESS_FAIL(@"unexpected radio network access"); }
 NSNotificationName const SGRPlayerVisibilityDidChangeNotification = @"SGRPlayerVisibilityDidChange";
 CGRect SGRSettledPlayerRect(UIWindow *window) { return CGRectNull; }
 BOOL SGRPlayerLandscapeCovers(UIWindow *window) { return NO; }
@@ -107,7 +122,7 @@ BOOL SGRPageFullCover(NSString *key) { return NO; }
 id SGPublishedPlayer(void) { return nil; }
 id SGPlayerInstance(void) { return nil; }
 @implementation SGRRadioStream
-- (void)start:(NSURL *)url station:(NSString *)name {
+- (void)start:(NSURL *)url station:(SGRStation *)station {
     dispatch_async(dispatch_get_main_queue(), ^{
         [SGRRadioPlayer.shared stream:self changed:SGRRadioPlaying];
         [SGRRadioPlayer.shared stream:self metadata:@"Quartet"];

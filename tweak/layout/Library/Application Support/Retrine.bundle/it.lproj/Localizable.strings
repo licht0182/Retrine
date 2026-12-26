@@ -533,6 +533,19 @@
 "podcast.unavailable" = "Nessuna trascrizione disponibile per questo episodio.";
 
 "radio.all" = "Tutte";
+"radio.collapse" = "Riduci il lettore";
+"radio.country" = "Paese";
+"radio.empty" = "Nessuna stazione trovata";
+"radio.language" = "Lingua";
+"radio.local" = "Locali";
+"radio.local_first" = "Prima le stazioni locali";
+"radio.next" = "Stazione successiva";
+"radio.now_playing" = "In riproduzione";
+"radio.previous" = "Stazione precedente";
+"radio.region" = "Regione";
+"radio.route" = "AirPlay";
+"radio.search" = "Cerca stazioni";
+"radio.stations" = "Stazioni";
 
 "radio.ambient" = "Ambient";
 

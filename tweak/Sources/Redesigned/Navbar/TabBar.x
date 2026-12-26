@@ -13,6 +13,7 @@
 //   ElementContentView<TabBarItemElement>, each with an SPTEncoreIconView and an SPTEncoreLabel.
 #import "Core/SGCore.h"
 #import "Navbar.h"
+#import "NavbarRadio.h"
 #import "Redesigned/Theme/AppLook.h"
 #import "BarBackdrop.h"
 #import "Redesigned/Kit/SGRTokens.h"
@@ -2168,7 +2169,10 @@ static void itemDidLayOut(UIView *item) {
 %hook _TtC23NavigationUI_TabBarImpl19TabBarContainerImpl
 - (void)setSelectedViewController:(UIViewController *)controller {
     SGRSystemTabBar *current = objc_getAssociatedObject(sg_stockBar, &kBarKey);
-    if (current.selectedPage != controller) current.launchSelection = nil;
+    if (current.selectedPage != controller) {
+        current.launchSelection = nil;
+        if ([SGRTabPresentation(SGRNavbarConfirmedTab())[SGRNavbarID] isEqual:SGRRadioTabID]) SGRNavbarForgetTab();
+    }
     current.selectedPage = controller;
     %orig;
     BOOL covered = SGRBarCovered(sg_visual);
